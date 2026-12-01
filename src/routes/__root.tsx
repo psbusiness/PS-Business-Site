@@ -2,6 +2,7 @@ import { Outlet, createRootRoute, HeadContent, Scripts, Link } from "@tanstack/r
 import { LanguageProvider, useT } from "@/i18n";
 import { CookieBanner } from "@/components/CookieBanner";
 import { Analytics } from "@/components/Analytics";
+import { companies } from "@/data/companies";
 
 import appCss from "../styles.css?url";
 
@@ -37,20 +38,20 @@ export const Route = createRootRoute({
       {
         name: "description",
         content:
-          "Grupo brasileiro reunindo empresas de excelência em logística, agronegócio, educação, esporte, capital, real estate, viagens, jurídico e mais.",
+          "Grupo empresarial binacional (Brasil e Paraguai) reunindo empresas de excelência em logística, agronegócio, educação, esporte, capital, real estate, viagens, jurídico e mais.",
       },
       { name: "author", content: "PS Business Group" },
       { property: "og:title", content: "PS Business Group — Grupo de empresas" },
       {
         property: "og:description",
-        content: "PS Business Group — site editorial moderno do grupo empresarial.",
+        content: "Grupo empresarial binacional, Brasil e Paraguai, com 10 empresas em setores estratégicos.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "PS Business Group — Grupo de empresas" },
       {
         name: "twitter:description",
-        content: "PS Business Group — site editorial moderno do grupo empresarial.",
+        content: "Grupo empresarial binacional, Brasil e Paraguai, com 10 empresas em setores estratégicos.",
       },
       { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#000000" },
@@ -65,7 +66,26 @@ export const Route = createRootRoute({
           url: "https://psbusiness.lovable.app",
           logo: "https://storage.googleapis.com/gpt-engineer-file-uploads/Vp46e3IjKETKAi2tCDp1ZEMcc382/social-images/social-1776567463821-Oficial_-_PS_Business_Group_-_Horizontal.webp",
           description:
-            "Grupo brasileiro reunindo empresas de excelência em logística, agronegócio, educação, esporte, capital, real estate, viagens, jurídico e mais.",
+            "Grupo empresarial binacional (Brasil e Paraguai) reunindo empresas de excelência em logística, agronegócio, educação, esporte, capital, real estate, viagens, jurídico e mais.",
+          email: "contato@psbusinessgroup.com.br",
+          areaServed: [
+            { "@type": "Country", name: "Brasil" },
+            { "@type": "Country", name: "Paraguai" },
+          ],
+          contactPoint: [
+            {
+              "@type": "ContactPoint",
+              contactType: "customer service",
+              email: "contato@psbusinessgroup.com.br",
+              availableLanguage: ["pt-BR", "es", "en"],
+              areaServed: ["BR", "PY"],
+            },
+          ],
+          subOrganization: companies.map((c) => ({
+            "@type": "Organization",
+            name: c.name,
+            url: c.url,
+          })),
           sameAs: [
             "https://www.instagram.com/ps_businessgroup/",
             "https://www.linkedin.com/company/ps-business-group",

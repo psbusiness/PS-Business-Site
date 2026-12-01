@@ -1,13 +1,21 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useT } from "@/i18n";
 import { grantAnalyticsConsent, denyAnalyticsConsent } from "@/components/Analytics";
 
 const KEY = "ps-cookies-consent";
+export const OPEN_COOKIE_PREFS_EVENT = "ps-open-cookie-prefs";
+
+export function openCookiePreferences() {
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(OPEN_COOKIE_PREFS_EVENT));
+}
 
 export function CookieBanner() {
   const { t } = useT();
   const [visible, setVisible] = useState(false);
+  const [reopened, setReopened] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     try {
@@ -18,6 +26,28 @@ export function CookieBanner() {
     }
   }, []);
 
+  useEffect(() => {
+    const open = () => {
+      returnFocusRef.current = document.activeElement as HTMLElement | null;
+      setReopened(true);
+      setVisible(true);
+    };
+    window.addEventListener(OPEN_COOKIE_PREFS_EVENT, open);
+    return () => window.removeEventListener(OPEN_COOKIE_PREFS_EVENT, open);
+  }, []);
+
+  useEffect(() => {
+    if (visible && reopened) dialogRef.current?.querySelector<HTMLElement>("button")?.focus();
+  }, [visible, reopened]);
+
+  const close = () => {
+    setVisible(false);
+    if (reopened) {
+      setReopened(false);
+      returnFocusRef.current?.focus();
+    }
+  };
+
   const decide = (value: "accepted" | "rejected") => {
     try {
       localStorage.setItem(KEY, value);
@@ -26,16 +56,19 @@ export function CookieBanner() {
     }
     if (value === "accepted") grantAnalyticsConsent();
     else denyAnalyticsConsent();
-    setVisible(false);
+    close();
   };
 
   if (!visible) return null;
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
-      aria-live="polite"
-      aria-label="Cookie consent"
+      aria-label={t("footer.cookies")}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && reopened) close();
+      }}
       className="fixed bottom-0 left-0 right-0 z-[60] px-4 pb-4 sm:px-6 sm:pb-6"
     >
       <div className="max-w-5xl mx-auto bg-card/95 backdrop-blur-md border border-border/60 shadow-elegant p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center gap-4">

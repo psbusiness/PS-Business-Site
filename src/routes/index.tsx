@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { z } from "zod";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Grupo empresarial reunindo empresas de excelência em diferentes setores estratégicos.",
+          "Grupo empresarial binacional (Brasil e Paraguai) reunindo empresas de excelência em diferentes setores estratégicos.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://psbusiness.lovable.app/" },
@@ -39,7 +39,7 @@ export const Route = createFileRoute("/")({
       { name: "twitter:title", content: "PS Business Group" },
       {
         name: "twitter:description",
-        content: "Grupo empresarial brasileiro em múltiplos setores estratégicos.",
+        content: "Grupo empresarial binacional, Brasil e Paraguai, em múltiplos setores estratégicos.",
       },
       {
         name: "twitter:image",
@@ -48,7 +48,10 @@ export const Route = createFileRoute("/")({
       },
       { name: "robots", content: "index, follow" },
     ],
-    links: [{ rel: "canonical", href: "https://psbusiness.lovable.app/" }],
+    links: [
+      { rel: "canonical", href: "https://psbusiness.lovable.app/" },
+      { rel: "preload", as: "image", href: skylineBg, fetchPriority: "high" },
+    ],
   }),
   component: HomePage,
 });
@@ -77,6 +80,8 @@ const contactSchema = z.object({
 });
 
 type FieldErrors = Partial<Record<keyof z.infer<typeof contactSchema>, string>>;
+
+const CONTACT_EMAIL = "contato@psbusinessgroup.com.br";
 
 const GFORM_ACTION =
   "https://docs.google.com/forms/d/e/1FAIpQLSfZJ0NaUMT8YyRa46UmQChp3iIYDT8jnaa9PPEfiQoVD7z2UQ/formResponse";
@@ -142,10 +147,9 @@ function HomePage() {
             </motion.div>
 
             <motion.h1
-              initial="hidden"
-              animate="visible"
-              custom={1}
-              variants={fadeUp}
+              initial={{ opacity: 1, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
               className="font-display text-[clamp(3rem,8vw,7rem)] leading-[0.92] tracking-tight text-balance"
             >
               {t("home.hero.title.a")}{" "}
@@ -154,10 +158,9 @@ function HomePage() {
             </motion.h1>
 
             <motion.p
-              initial="hidden"
-              animate="visible"
-              custom={2}
-              variants={fadeUp}
+              initial={{ opacity: 1, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] as const }}
               className="mt-10 max-w-xl text-lg sm:text-xl text-white/75 leading-relaxed text-pretty"
             >
               {t("home.hero.subtitle")}
@@ -191,6 +194,24 @@ function HomePage() {
         </div>
       </section>
 
+      {/* NÚMEROS DO GRUPO */}
+      <section aria-label="PS Business Group" className="border-y border-border/60 bg-background">
+        <dl className="max-w-6xl mx-auto px-6 lg:px-12 grid grid-cols-3 divide-x divide-border/60">
+          {[
+            { n: String(companies.length), l: t("stats.companies") },
+            { n: "2", l: t("stats.countries") },
+            { n: String(new Set(companies.map((c) => c.sector)).size), l: t("stats.sectors") },
+          ].map((s) => (
+            <div key={s.l} className="py-8 sm:py-10 px-4 text-center">
+              <dd className="font-display text-4xl sm:text-5xl text-gold-soft">{s.n}</dd>
+              <dt className="mt-2 text-xs uppercase tracking-[0.25em] text-muted-foreground">
+                {s.l}
+              </dt>
+            </div>
+          ))}
+        </dl>
+      </section>
+
       {/* PRINCÍPIOS */}
       <section className="py-28 lg:py-36">
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
@@ -207,9 +228,9 @@ function HomePage() {
                 {t("tag.principles")}
               </span>
             </div>
-            <p className="font-display text-2xl md:text-3xl lg:text-4xl leading-snug text-balance max-w-4xl text-foreground/90">
+            <h2 className="font-display text-2xl md:text-3xl lg:text-4xl leading-snug text-balance max-w-4xl text-foreground/90 font-normal">
               {t("home.principles.lead")}
-            </p>
+            </h2>
           </motion.div>
 
           <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-border/50">
@@ -231,7 +252,7 @@ function HomePage() {
                 <div className="font-display text-gold/40 text-sm tracking-[0.3em] mb-6 group-hover:text-gold/70 transition-colors duration-500">
                   {p.n}
                 </div>
-                <h2 className="font-display text-2xl mb-3">{p.t}</h2>
+                <h3 className="font-display text-2xl mb-3">{p.t}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{p.d}</p>
               </motion.div>
             ))}
@@ -329,6 +350,33 @@ function HomePage() {
               <p className="pt-2 text-muted-foreground">{t("about.op.p2")}</p>
             </div>
           </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeUpSimple}
+            className="mt-20"
+          >
+            <h3 className="font-display text-3xl md:text-4xl leading-tight text-balance max-w-3xl">
+              {t("about.global.titleA")}{" "}
+              <span className="italic text-gold-soft">{t("about.global.titleB")}</span>
+            </h3>
+            <div className="mt-8 grid md:grid-cols-2 gap-8 text-base leading-relaxed text-foreground/80 max-w-4xl">
+              <p>{t("about.global.p1")}</p>
+              <p>{t("about.global.p2")}</p>
+            </div>
+            <div className="mt-12 grid sm:grid-cols-3 gap-[1px] bg-border/50">
+              {[1, 2, 3].map((n) => (
+                <div key={n} className="bg-cream p-6 lg:p-8">
+                  <h4 className="font-display text-xl mb-2">{t(`about.global.b${n}.t`)}</h4>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {t(`about.global.b${n}.d`)}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </section>
 
@@ -416,6 +464,31 @@ function HomePage() {
         </div>
       </section>
 
+      {/* CTA */}
+      <section className="py-24 lg:py-32">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={fadeUpSimple}
+          className="max-w-4xl mx-auto px-6 lg:px-12 text-center"
+        >
+          <h2 className="font-display text-3xl md:text-5xl leading-tight text-balance">
+            {t("home.cta.title.a")}{" "}
+            <span className="italic text-gold-soft">{t("home.cta.title.b")}</span>
+          </h2>
+          <p className="mt-6 text-lg text-muted-foreground leading-relaxed text-pretty">
+            {t("home.cta.desc")}
+          </p>
+          <a
+            href="#contato"
+            className="mt-10 inline-flex items-center gap-3 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm uppercase tracking-[0.2em] hover:shadow-gold transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft"
+          >
+            {t("home.cta.btn")} →
+          </a>
+        </motion.div>
+      </section>
+
       {/* CONTATO */}
       <ContactSection />
 
@@ -431,6 +504,7 @@ function ContactSection() {
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -511,7 +585,7 @@ function ContactSection() {
         >
           <div className="flex items-center gap-3 mb-8">
             <span className="h-px w-12 bg-gold/50" />
-            <span className="text-[11px] uppercase tracking-[0.3em] text-gold-soft/70">
+            <span className="text-[11px] uppercase tracking-[0.3em] text-gold-soft">
               {t("tag.contact")}
             </span>
           </div>
@@ -522,13 +596,40 @@ function ContactSection() {
             {t("contact.titleA")}{" "}
             <span className="italic text-gold-soft">{t("contact.titleB")}</span>.
           </h2>
-          <p className="mt-8 max-w-xl text-lg text-foreground/60 leading-relaxed">
+          <p className="mt-8 max-w-xl text-lg text-foreground/75 leading-relaxed">
             {t("contact.lead")}
           </p>
+          <dl className="mt-8 grid sm:grid-cols-3 gap-6 text-sm">
+            <div>
+              <dt className="text-[11px] uppercase tracking-[0.25em] text-foreground/60">
+                {t("contact.email")}
+              </dt>
+              <dd className="mt-2">
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="text-gold-soft hover:text-foreground underline-offset-4 hover:underline break-all"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-[0.25em] text-foreground/60">
+                {t("contact.region")}
+              </dt>
+              <dd className="mt-2 text-foreground/80">{t("contact.regionV")}</dd>
+            </div>
+            <div>
+              <dt className="text-[11px] uppercase tracking-[0.25em] text-foreground/60">
+                {t("contact.group")}
+              </dt>
+              <dd className="mt-2 text-foreground/80">{t("contact.groupV")}</dd>
+            </div>
+          </dl>
         </motion.div>
 
         <div className="mt-16 max-w-2xl">
-          <form onSubmit={onSubmit} noValidate className="space-y-6">
+          <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6">
             <div className="hidden" aria-hidden="true">
               <label htmlFor="website">Website</label>
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
@@ -556,7 +657,7 @@ function ContactSection() {
             <div>
               <label
                 htmlFor="msg"
-                className="block text-[10px] uppercase tracking-[0.3em] text-foreground/50 mb-3"
+                className="block text-[10px] uppercase tracking-[0.3em] text-foreground/70 mb-3"
               >
                 {t("contact.f.msg")} <span className="text-gold-soft">*</span>
               </label>
@@ -568,7 +669,7 @@ function ContactSection() {
                 maxLength={2000}
                 aria-invalid={!!errors.msg}
                 aria-describedby={errors.msg ? "msg-error" : undefined}
-                className="w-full bg-transparent border-b border-white/20 focus:border-gold-soft outline-none py-3 text-base resize-none transition-colors duration-300 placeholder:text-foreground/30"
+                className="w-full bg-transparent border-b border-white/20 focus:border-gold-soft outline-none py-3 text-base resize-none transition-colors duration-300 placeholder:text-foreground/50"
               />
               {errors.msg && (
                 <p id="msg-error" className="mt-2 text-xs text-destructive">
@@ -576,6 +677,13 @@ function ContactSection() {
                 </p>
               )}
             </div>
+            <p className="text-xs text-foreground/60 leading-relaxed">
+              {t("contact.privacy.a")}{" "}
+              <Link to="/privacidade" className="underline underline-offset-4 hover:text-foreground">
+                {t("contact.privacy.link")}
+              </Link>
+              .
+            </p>
             <button
               type="submit"
               disabled={sent || submitting}
@@ -588,10 +696,29 @@ function ContactSection() {
                   ? t("contact.f.sending")
                   : `${t("contact.f.send")} →`}
             </button>
-            <div aria-live="polite" className="min-h-[1.25rem]">
+            <div aria-live="polite" className="min-h-[1.25rem] space-y-3">
               {submitError && (
                 <p role="alert" className="text-xs text-destructive">
                   {submitError}
+                </p>
+              )}
+              {sent && (
+                <p className="text-sm text-foreground/70">
+                  {t("contact.sent.note")}{" "}
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-gold-soft underline underline-offset-4">
+                    {CONTACT_EMAIL}
+                  </a>
+                  .{" "}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSent(false);
+                      formRef.current?.reset();
+                    }}
+                    className="underline underline-offset-4 hover:text-foreground"
+                  >
+                    {t("contact.f.again")}
+                  </button>
                 </p>
               )}
             </div>
@@ -623,7 +750,7 @@ function Field({
     <div>
       <label
         htmlFor={id}
-        className={`block text-[10px] uppercase tracking-[0.3em] mb-3 ${onDark ? "text-foreground/50" : "text-muted-foreground"}`}
+        className={`block text-[10px] uppercase tracking-[0.3em] mb-3 ${onDark ? "text-foreground/70" : "text-muted-foreground"}`}
       >
         {label} {required && <span className="text-gold-soft">*</span>}
       </label>

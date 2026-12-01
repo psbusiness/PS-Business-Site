@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Instagram, Linkedin } from "lucide-react";
 import logo from "@/assets/ps-logo-official.png";
 import { useT } from "@/i18n";
+import { openCookiePreferences } from "@/components/CookieBanner";
 
 export function SiteFooter() {
   const { t } = useT();
@@ -16,25 +17,35 @@ export function SiteFooter() {
               <img src={logo} alt="PS Business Group" className="h-12 w-12 object-contain" />
               <div>
                 <div className="font-display text-lg tracking-[0.15em] text-gold-soft">PS BUSINESS</div>
-                <div className="text-[9px] uppercase tracking-[0.3em] text-foreground/40">
+                <div className="text-[11px] uppercase tracking-[0.3em] text-foreground/60">
                   {t("footer.subtitle")}
                 </div>
               </div>
             </div>
-            <p className="text-sm text-foreground/50 max-w-sm leading-relaxed">
+            <p className="text-sm text-foreground/70 max-w-sm leading-relaxed">
               {t("footer.tagline")}
+            </p>
+            <p className="mt-4 text-sm text-foreground/70">
+              <a
+                href="mailto:contato@psbusinessgroup.com.br"
+                className="hover:text-foreground underline-offset-4 hover:underline"
+              >
+                contato@psbusinessgroup.com.br
+              </a>
+              <br />
+              {t("footer.location")}
             </p>
           </div>
 
           <div className="md:col-span-2">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-gold-soft/50 mb-5">
+            <div className="text-[11px] uppercase tracking-[0.3em] text-gold-soft/80 mb-5">
               {t("footer.nav")}
             </div>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link
                   to="/"
-                  className="text-foreground/60 hover:text-foreground transition-colors duration-300"
+                  className="text-foreground/75 hover:text-foreground transition-colors duration-300"
                 >
                   {t("nav.home")}
                 </Link>
@@ -42,7 +53,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href="/#empresas"
-                  className="text-foreground/60 hover:text-foreground transition-colors duration-300"
+                  className="text-foreground/75 hover:text-foreground transition-colors duration-300"
                 >
                   {t("nav.companies")}
                 </a>
@@ -50,7 +61,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href="/#sobre"
-                  className="text-foreground/60 hover:text-foreground transition-colors duration-300"
+                  className="text-foreground/75 hover:text-foreground transition-colors duration-300"
                 >
                   {t("nav.about")}
                 </a>
@@ -58,7 +69,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href="/#contato"
-                  className="text-foreground/60 hover:text-foreground transition-colors duration-300"
+                  className="text-foreground/75 hover:text-foreground transition-colors duration-300"
                 >
                   {t("nav.contact")}
                 </a>
@@ -67,14 +78,14 @@ export function SiteFooter() {
           </div>
 
           <div className="md:col-span-3">
-            <div className="text-[10px] uppercase tracking-[0.3em] text-gold-soft/50 mb-5">
+            <div className="text-[11px] uppercase tracking-[0.3em] text-gold-soft/80 mb-5">
               {t("footer.legal")}
             </div>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link
                   to="/privacidade"
-                  className="text-foreground/60 hover:text-foreground transition-colors duration-300"
+                  className="text-foreground/75 hover:text-foreground transition-colors duration-300"
                 >
                   {t("footer.privacy")}
                 </Link>
@@ -82,7 +93,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   to="/termos"
-                  className="text-foreground/60 hover:text-foreground transition-colors duration-300"
+                  className="text-foreground/75 hover:text-foreground transition-colors duration-300"
                 >
                   {t("footer.terms")}
                 </Link>
@@ -90,16 +101,25 @@ export function SiteFooter() {
               <li>
                 <Link
                   to="/aviso-legal"
-                  className="text-foreground/60 hover:text-foreground transition-colors duration-300"
+                  className="text-foreground/75 hover:text-foreground transition-colors duration-300"
                 >
                   {t("footer.legalNotice")}
                 </Link>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={openCookiePreferences}
+                  className="text-foreground/75 hover:text-foreground transition-colors duration-300 text-left"
+                >
+                  {t("footer.cookies")}
+                </button>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-white/6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-foreground/30">
+        <div className="mt-16 pt-8 border-t border-white/6 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-foreground/60">
           <div>
             © {year} PS Business Group. {t("footer.rights")}
           </div>
@@ -109,7 +129,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-className="text-foreground/40 hover:text-gold-soft hover:scale-110 transition-all duration-300"
+className="text-foreground/70 hover:text-gold-soft hover:scale-110 transition-all duration-300"
             >
               <Instagram size={18} />
             </a>
@@ -118,7 +138,7 @@ className="text-foreground/40 hover:text-gold-soft hover:scale-110 transition-al
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-className="text-foreground/40 hover:text-gold-soft hover:scale-110 transition-all duration-300"
+className="text-foreground/70 hover:text-gold-soft hover:scale-110 transition-all duration-300"
             >
               <Linkedin size={18} />
             </a>
