@@ -194,24 +194,6 @@ function HomePage() {
         </div>
       </section>
 
-      {/* NÚMEROS DO GRUPO */}
-      <section aria-label="PS Business Group" className="border-y border-border/60 bg-background">
-        <dl className="max-w-6xl mx-auto px-6 lg:px-12 grid grid-cols-3 divide-x divide-border/60">
-          {[
-            { n: String(companies.length), l: t("stats.companies") },
-            { n: "2", l: t("stats.countries") },
-            { n: String(new Set(companies.map((c) => c.sector)).size), l: t("stats.sectors") },
-          ].map((s) => (
-            <div key={s.l} className="py-8 sm:py-10 px-4 text-center">
-              <dd className="font-display text-4xl sm:text-5xl text-gold-soft">{s.n}</dd>
-              <dt className="mt-2 text-xs uppercase tracking-[0.25em] text-muted-foreground">
-                {s.l}
-              </dt>
-            </div>
-          ))}
-        </dl>
-      </section>
-
       {/* PRINCÍPIOS */}
       <section className="py-28 lg:py-36">
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
@@ -599,33 +581,6 @@ function ContactSection() {
           <p className="mt-8 max-w-xl text-lg text-foreground/75 leading-relaxed">
             {t("contact.lead")}
           </p>
-          <dl className="mt-8 grid sm:grid-cols-3 gap-6 text-sm">
-            <div>
-              <dt className="text-[11px] uppercase tracking-[0.25em] text-foreground/60">
-                {t("contact.email")}
-              </dt>
-              <dd className="mt-2">
-                <a
-                  href={`mailto:${CONTACT_EMAIL}`}
-                  className="text-gold-soft hover:text-foreground underline-offset-4 hover:underline break-all"
-                >
-                  {CONTACT_EMAIL}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-[0.25em] text-foreground/60">
-                {t("contact.region")}
-              </dt>
-              <dd className="mt-2 text-foreground/80">{t("contact.regionV")}</dd>
-            </div>
-            <div>
-              <dt className="text-[11px] uppercase tracking-[0.25em] text-foreground/60">
-                {t("contact.group")}
-              </dt>
-              <dd className="mt-2 text-foreground/80">{t("contact.groupV")}</dd>
-            </div>
-          </dl>
         </motion.div>
 
         <div className="mt-16 max-w-2xl">

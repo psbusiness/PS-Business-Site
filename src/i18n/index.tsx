@@ -132,9 +132,6 @@ const pt: Dict = {
   "contact.sent.note": "Recebemos sua mensagem. Se preferir, escreva também para",
   "contact.privacy.a": "Ao enviar, você concorda com o tratamento dos seus dados conforme a",
   "contact.privacy.link": "Política de Privacidade",
-  "stats.companies": "empresas",
-  "stats.countries": "países",
-  "stats.sectors": "setores",
   "footer.cookies": "Preferências de cookies",
   "common.newTab": "(abre em nova aba)",
   "contact.err.send":
@@ -292,9 +289,6 @@ const es: Dict = {
   "contact.sent.note": "Recibimos su mensaje. Si lo prefiere, escriba también a",
   "contact.privacy.a": "Al enviar, usted acepta el tratamiento de sus datos conforme a la",
   "contact.privacy.link": "Política de Privacidad",
-  "stats.companies": "empresas",
-  "stats.countries": "países",
-  "stats.sectors": "sectores",
   "footer.cookies": "Preferencias de cookies",
   "common.newTab": "(se abre en una pestaña nueva)",
   "contact.err.send":
