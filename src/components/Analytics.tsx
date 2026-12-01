@@ -54,7 +54,7 @@ function initGtag() {
 }
 
 export function Analytics() {
-  const { pathname, search, hash } = useLocation();
+  const { pathname, search } = useLocation();
 
   useEffect(() => {
     initGtag();
@@ -65,12 +65,11 @@ export function Analytics() {
     window.gtag("event", "page_view", {
       page_path:
         pathname +
-        (search ? `?${new URLSearchParams(search as Record<string, string>).toString()}` : "") +
-        (hash || ""),
+        (search ? `?${new URLSearchParams(search as Record<string, string>).toString()}` : ""),
       page_location: window.location.href,
       page_title: document.title,
     });
-  }, [pathname, search, hash]);
+  }, [pathname, search]);
 
   return null;
 }

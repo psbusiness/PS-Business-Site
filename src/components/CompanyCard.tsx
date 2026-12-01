@@ -28,7 +28,7 @@ export function CompanyCard({ company, index }: { company: Company; index: numbe
     >
       {/* Top meta */}
       <div className="flex items-start justify-between mb-4 md:mb-4 gap-2">
-        <span className="text-[9px] md:text-[10px] uppercase tracking-[0.2em] md:tracking-[0.25em] text-muted-foreground">
+        <span className="text-[11px] uppercase tracking-[0.2em] md:tracking-[0.25em] text-muted-foreground">
           {String(index + 1).padStart(2, "0")} / {sector}
         </span>
         <span className="text-gold-soft opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-2 group-hover:translate-x-0 text-base md:text-lg">
@@ -57,12 +57,15 @@ export function CompanyCard({ company, index }: { company: Company; index: numbe
 
       {/* Bottom info — grows and pushes CTA to the bottom */}
       <div className="flex flex-1 flex-col border-t border-border/60 pt-4 md:pt-3 lg:pt-5">
-        <h3 className="font-display text-base md:text-sm lg:text-lg mb-1 md:mb-1 lg:mb-2 text-balance">{company.name}</h3>
+        <h3 className="font-display text-base md:text-sm lg:text-lg mb-1 md:mb-1 lg:mb-2 text-balance">
+          {company.name}
+          <span className="sr-only"> {t("common.newTab")}</span>
+        </h3>
         <p className="text-xs md:text-[11px] lg:text-sm text-muted-foreground leading-relaxed text-pretty flex-1">
           {description}
         </p>
 
-        <div className="mt-4 md:mt-3 lg:mt-4 flex items-center gap-2 text-[9px] md:text-[10px] uppercase tracking-[0.2em] text-gold-soft">
+        <div className="mt-4 md:mt-3 lg:mt-4 flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-gold-soft">
           <span>{t("companies.visit")}</span>
           <span className="h-px w-6 bg-gold-soft transition-all duration-500 group-hover:w-12" />
         </div>
