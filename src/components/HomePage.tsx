@@ -185,7 +185,7 @@ export function HomePage() {
       {/* SOBRE */}
       <section
         id="sobre"
-        className="bg-cream border-y border-white/[0.06] py-28 lg:py-36 -scroll-mt-4"
+        className="bg-cream py-28 lg:py-36 -scroll-mt-4"
       >
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <motion.div
@@ -345,7 +345,7 @@ export function HomePage() {
       </section>
 
       {/* GESTÃO / HANDSHAKE */}
-      <section className="py-24 sm:py-28 lg:py-40 bg-cream border-y border-white/[0.06]">
+      <section className="py-24 sm:py-28 lg:py-40 bg-cream">
         <div className="max-w-6xl mx-auto px-6 lg:px-12 grid md:grid-cols-12 gap-10 md:gap-16 items-center">
           <motion.div
             initial="hidden"
@@ -480,7 +480,7 @@ function ContactSection() {
   return (
     <section
       id="contato"
-      className="bg-cream border-t border-white/[0.06] text-foreground py-28 lg:py-36 -scroll-mt-4"
+      className="bg-cream text-foreground py-28 lg:py-36 -scroll-mt-4"
       aria-labelledby="contato-heading"
     >
       <div className="max-w-6xl mx-auto px-6 lg:px-12">
