@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://psbusiness.lovable.app/sitemap.xml
+Sitemap: https://psbusiness.com.br/sitemap.xml

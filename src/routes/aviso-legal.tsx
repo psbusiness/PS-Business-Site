@@ -18,7 +18,7 @@ export const Route = createFileRoute("/aviso-legal")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://psbusiness.lovable.app/aviso-legal" }],
+    links: [{ rel: "canonical", href: "https://psbusiness.com.br/aviso-legal" }],
   }),
   component: AvisoLegalPage,
 });

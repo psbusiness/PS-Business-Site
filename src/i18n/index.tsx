@@ -333,7 +333,7 @@ export const dicts: Record<Lang, Dict> = { pt, es, en };
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: string) => string };
 const LangCtx = createContext<Ctx>({ lang: "pt", setLang: () => {}, t: (k) => k });
 
-export const SITE_URL = "https://psbusiness.lovable.app";
+export const SITE_URL = "https://psbusiness.com.br";
 
 /** Home path for each language: "/" (pt), "/es", "/en". */
 export function homePath(lang: Lang): "/" | "/es" | "/en" {
