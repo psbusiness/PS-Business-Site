@@ -2,7 +2,7 @@
 
 Site institucional do **PS Business Group**, grupo empresarial binacional (Brasil · Paraguai) com 10 empresas em setores estratégicos.
 
-- Site publicado: <https://psbusiness.lovable.app>
+- Site publicado: <https://psbusiness.com.br> (hospedado na Vercel, projeto "psbusiness")
 - Projeto no Lovable: "PS Business Group - Site" (editor: <https://lovable.dev/projects/94ff9dc7-6b12-4682-a9ca-e83a082fc580>)
 
 ## Stack
@@ -59,14 +59,14 @@ AGENTS.md        orientações de arquitetura lidas pelo agente do Lovable
 
 **Analytics e cookies** — `src/components/Analytics.tsx` (GA4, Consent Mode v2, consentimento negado por padrão) e `src/components/CookieBanner.tsx`.
 
-## Fluxo de trabalho: GitHub + Lovable
+## Fluxo de trabalho: Lovable → GitHub → Vercel
 
-O Lovable sincroniza nos dois sentidos com a branch `main` deste repositório.
+O Lovable sincroniza nos dois sentidos com a branch `main` deste repositório, e a Vercel publica automaticamente cada commit na `main` em <https://psbusiness.com.br>. Não é preciso clicar em Publish no Lovable.
 
-1. Crie uma branch a partir da `main` (`feat/...`, `fix/...`, `docs/...`).
-2. Faça as alterações e abra um pull request preenchendo o modelo.
-3. Depois do merge na `main`, o Lovable recebe as mudanças.
-4. Publique pelo Lovable (botão **Publish**).
+1. Edite no Lovable (o commit chega à `main`) ou crie uma branch aqui (`feat/...`, `fix/...`, `docs/...`) e abra um pull request.
+2. Cada branch ganha uma prévia na Vercel; depois do merge na `main`, a Vercel publica em produção.
+
+Domínio `psbusiness.com.br` (DNS no Registro.br, apontado para a Vercel): `www` redireciona para o domínio principal; os subdomínios das empresas (ex.: `libertare.psbusiness.com.br`) redirecionam para o site de cada empresa, por regras de rota no projeto da Vercel.
 
 Cuidados:
 

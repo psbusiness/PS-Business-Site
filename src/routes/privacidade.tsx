@@ -18,7 +18,7 @@ export const Route = createFileRoute("/privacidade")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://psbusiness.lovable.app/privacidade" }],
+    links: [{ rel: "canonical", href: "https://psbusiness.com.br/privacidade" }],
   }),
   component: PrivacidadePage,
 });

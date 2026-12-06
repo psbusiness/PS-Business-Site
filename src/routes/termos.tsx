@@ -18,7 +18,7 @@ export const Route = createFileRoute("/termos")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://psbusiness.lovable.app/termos" }],
+    links: [{ rel: "canonical", href: "https://psbusiness.com.br/termos" }],
   }),
   component: TermosPage,
 });
