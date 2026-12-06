@@ -1,13 +1,13 @@
-import lioreLogo from "@/assets/logos/liore.png";
-import santoCristoLogo from "@/assets/logos/santo-cristo.png";
-import novusLogo from "@/assets/logos/novus.png";
-import legionisLogo from "@/assets/logos/legionis.png";
-import stellaLogo from "@/assets/logos/stella.png";
-import horinLogo from "@/assets/logos/horin.png";
-import vincereLogo from "@/assets/logos/vincere.png";
-import libertareLogo from "@/assets/logos/libertare.png";
-import pro96Logo from "@/assets/logos/pro96.png";
-import whiteTigerLogo from "@/assets/logos/white-tiger.png";
+import lioreLogo from "@/assets/logos/liore.webp";
+import santoCristoLogo from "@/assets/logos/santo-cristo.webp";
+import novusLogo from "@/assets/logos/novus.webp";
+import legionisLogo from "@/assets/logos/legionis.webp";
+import stellaLogo from "@/assets/logos/stella.webp";
+import horinLogo from "@/assets/logos/horin.webp";
+import vincereLogo from "@/assets/logos/vincere.webp";
+import libertareLogo from "@/assets/logos/libertare.webp";
+import pro96Logo from "@/assets/logos/pro96.webp";
+import whiteTigerLogo from "@/assets/logos/white-tiger.webp";
 
 export type Company = {
   slug: string;
