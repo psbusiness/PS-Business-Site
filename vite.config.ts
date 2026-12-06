@@ -1,10 +1,14 @@
 // @lovable.dev/vite-tanstack-config encapsulates the shared Vite/TanStack setup.
-// We override the Nitro deploy preset to target Vercel instead of Cloudflare Workers.
+//
+// Publishing on Lovable always builds for Cloudflare Workers ("cloudflare-module"):
+// the config package forces that preset inside the Lovable sandbox and reads
+// wrangler.jsonc (worker name, compatibility date). Keep that file.
+//
+// The "vercel" preset below only applies to builds outside Lovable (for example
+// a local `vite build` or a Vercel deployment).
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
 export default defineConfig({
-  // Force-enable the Nitro deploy plugin on Vercel (and other non-sandbox builds)
-  // and switch the preset from cloudflare-module to vercel.
   nitro: {
     preset: "vercel",
   },

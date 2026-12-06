@@ -13,31 +13,33 @@ Site institucional do **PS Business Group**, grupo empresarial binacional (Brasi
 | Estilo | Tailwind CSS 4 + shadcn/ui |
 | Animação | framer-motion |
 | Validação | Zod |
-| Build | Vite 7 (configuração `@lovable.dev/vite-tanstack-config`) |
+| Build | Vite 7 (configuração `@lovable.dev/vite-tanstack-config`); publicação no Lovable em Cloudflare Workers |
 | Medição | Google Analytics 4 com Consent Mode v2 |
-| Contato | Google Forms (envio direto do formulário do site) |
+| Contato | Google Forms, enviado pelo servidor do site (`src/lib/contact.ts`) |
 
 ## Como rodar localmente
 
-Requisitos: Node 20.19+ ou 22.12+ (exigência do Vite 7) e npm ou bun.
+Requisitos: Node 20.19+ ou 22.12+ (exigência do Vite 7) e [bun](https://bun.sh) (o Lovable usa bun; o lockfile é `bun.lockb`).
 
 ```bash
-npm install
-npm run dev      # servidor de desenvolvimento
-npm run build    # build de produção
-npm run lint     # ESLint
-npm run format   # Prettier
+bun install
+bun run dev      # servidor de desenvolvimento
+bun run build    # build de produção
+bun run lint     # ESLint
+bun run format   # Prettier
 ```
 
 O projeto não exige variáveis de ambiente.
+
+Imagens ficam em WebP em `src/assets/`. Para um logo novo de empresa, use um quadrado de 480×480 px com o próprio fundo do logo.
 
 ## Estrutura
 
 ```
 src/
-  routes/        páginas (home em index.tsx; privacidade, termos e aviso-legal)
-  components/    cabeçalho, rodapé, cartão de empresa, banner de cookies, etc.
-  components/ui/ componentes shadcn/ui
+  routes/        páginas: home em PT (index.tsx), ES (es.tsx) e EN (en.tsx); privacidade, termos e aviso-legal
+  components/    HomePage (conteúdo da home), cabeçalho, rodapé, cartão de empresa, banner de cookies
+  lib/           contact.ts (envio do formulário) e homeHead.ts (título, descrição e hreflang por idioma)
   data/          companies.ts — as 10 empresas do grupo (nome, setor, descrição, site, logo)
   i18n/          traduções PT / ES / EN (index.tsx = PT e ES, en.ts = EN)
   assets/        logos das empresas e imagens do site
@@ -51,9 +53,9 @@ AGENTS.md        orientações de arquitetura lidas pelo agente do Lovable
 
 **Adicionar ou editar uma empresa** — edite `src/data/companies.ts`. Cada empresa tem textos em PT, ES e EN e um logo em `src/assets/logos/`.
 
-**Editar textos do site** — os textos ficam nos dicionários em `src/i18n/` (PT e ES em `index.tsx`, EN em `en.ts`). Toda chave nova precisa existir nos três idiomas. O português é o idioma padrão.
+**Editar textos do site** — os textos ficam nos dicionários em `src/i18n/` (PT e ES em `index.tsx`, EN em `en.ts`). Toda chave nova precisa existir nos três idiomas. A home tem um endereço por idioma: `/` (PT), `/es` e `/en`; título e descrição de cada uma são as chaves `meta.title` e `meta.description`. As páginas legais usam o último idioma escolhido.
 
-**Formulário de contato** — o envio está em `src/routes/index.tsx` (`GFORM_ACTION` e `GFORM_ENTRY`). Usa o formulário do Google "Contato" (campos Nome, E-mail e Mensagem). O envio usa `no-cors`, então o site não consegue saber se o Google recebeu a mensagem: confirme os envios na planilha de respostas do formulário.
+**Formulário de contato** — o envio está em `src/lib/contact.ts` (`GFORM_ACTION` e `GFORM_ENTRY`), para o formulário do Google "Contato" (campos Nome, E-mail e Mensagem). O envio é feito pelo servidor do site, que lê a resposta do Google: o visitante só vê "Mensagem enviada" quando o Google registrou a resposta; se não, vê o erro com o e-mail de contato. Para receber aviso por e-mail a cada mensagem, ative no Google Forms: Respostas → ⋮ → "Receber notificações por e-mail".
 
 **Analytics e cookies** — `src/components/Analytics.tsx` (GA4, Consent Mode v2, consentimento negado por padrão) e `src/components/CookieBanner.tsx`.
 
@@ -70,7 +72,8 @@ Cuidados:
 
 - Não renomeie, mova nem apague este repositório sem testar a sincronização depois (uma edição no Lovable deve gerar commit aqui, e um commit aqui deve chegar ao Lovable).
 - Evite editar ao mesmo tempo no Lovable e no GitHub.
-- Não altere `vite.config.ts`, `wrangler.jsonc` nem os lockfiles sem validar o build e a publicação no Lovable.
+- Não apague `wrangler.jsonc`: a publicação do Lovable lê esse arquivo (nome do worker e data de compatibilidade).
+- Não altere `vite.config.ts` nem `bun.lockb` sem validar o build e a publicação no Lovable.
 
 ## Documentação
 

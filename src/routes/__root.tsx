@@ -1,5 +1,12 @@
-import { Outlet, createRootRoute, HeadContent, Scripts, Link } from "@tanstack/react-router";
-import { LanguageProvider, useT } from "@/i18n";
+import {
+  Outlet,
+  createRootRoute,
+  HeadContent,
+  Scripts,
+  Link,
+  useRouterState,
+} from "@tanstack/react-router";
+import { LanguageProvider, homePath, htmlLang, langFromPath, useT } from "@/i18n";
 import { CookieBanner } from "@/components/CookieBanner";
 import { Analytics } from "@/components/Analytics";
 import { companies } from "@/data/companies";
@@ -7,18 +14,16 @@ import { companies } from "@/data/companies";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
-  const { t } = useT();
+  const { t, lang } = useT();
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <div className="font-display text-7xl text-gold">404</div>
         <h2 className="mt-4 font-display text-2xl">{t("notFound.title")}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {t("notFound.description")}
-        </p>
+        <p className="mt-2 text-sm text-muted-foreground">{t("notFound.description")}</p>
         <div className="mt-8">
           <Link
-            to="/"
+            to={homePath(lang)}
             className="inline-flex items-center gap-2 border border-foreground px-6 py-3 text-sm hover:bg-foreground hover:text-background transition-all"
           >
             {t("legal.back")} <span>→</span>
@@ -44,14 +49,16 @@ export const Route = createRootRoute({
       { property: "og:title", content: "PS Business Group — Grupo de empresas" },
       {
         property: "og:description",
-        content: "Grupo empresarial binacional, Brasil e Paraguai, com 10 empresas em setores estratégicos.",
+        content:
+          "Grupo empresarial binacional, Brasil e Paraguai, com 10 empresas em setores estratégicos.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "PS Business Group — Grupo de empresas" },
       {
         name: "twitter:description",
-        content: "Grupo empresarial binacional, Brasil e Paraguai, com 10 empresas em setores estratégicos.",
+        content:
+          "Grupo empresarial binacional, Brasil e Paraguai, com 10 empresas em setores estratégicos.",
       },
       { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#000000" },
@@ -110,9 +117,14 @@ export const Route = createRootRoute({
   notFoundComponent: NotFoundComponent,
 });
 
+function usePathname() {
+  return useRouterState({ select: (s) => s.location.pathname });
+}
+
 function RootShell({ children }: { children: React.ReactNode }) {
+  const routeLang = langFromPath(usePathname());
   return (
-    <html lang="pt-BR">
+    <html lang={htmlLang[routeLang ?? "pt"]}>
       <head>
         <HeadContent />
       </head>
@@ -125,8 +137,9 @@ function RootShell({ children }: { children: React.ReactNode }) {
 }
 
 function RootComponent() {
+  const routeLang = langFromPath(usePathname());
   return (
-    <LanguageProvider>
+    <LanguageProvider routeLang={routeLang}>
       <Outlet />
       <CookieBanner />
       <Analytics />

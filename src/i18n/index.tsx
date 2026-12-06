@@ -35,6 +35,9 @@ const pt: Dict = {
   "tag.positioning": "Nosso posicionamento",
   // Home
   "home.hero.title.a": "Conexões que",
+  "meta.title": "PS Business Group — Conexões que impulsionam o futuro",
+  "meta.description":
+    "Grupo empresarial binacional (Brasil e Paraguai) com 10 empresas em logística, agronegócio, educação, esporte, capital, imobiliário, viagens, jurídico, automotivo e lifestyle.",
   "home.hero.title.b": "impulsionam",
   "home.hero.title.c": "o futuro.",
   "home.hero.subtitle":
@@ -195,6 +198,9 @@ const es: Dict = {
   "tag.globalMindset": "Mentalidad global",
   "tag.positioning": "Nuestro posicionamiento",
   "home.hero.title.a": "Conexiones que",
+  "meta.title": "PS Business Group — Conexiones que impulsan el futuro",
+  "meta.description":
+    "Grupo empresarial binacional (Paraguay y Brasil) con 10 empresas en logística, agronegocio, educación, deporte, capital, inmobiliario, viajes, jurídico, automotriz y lifestyle.",
   "home.hero.title.b": "impulsan",
   "home.hero.title.c": "el futuro.",
   "home.hero.subtitle":
@@ -327,21 +333,60 @@ export const dicts: Record<Lang, Dict> = { pt, es, en };
 type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: string) => string };
 const LangCtx = createContext<Ctx>({ lang: "pt", setLang: () => {}, t: (k) => k });
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("pt");
+export const SITE_URL = "https://psbusiness.lovable.app";
 
+/** Home path for each language: "/" (pt), "/es", "/en". */
+export function homePath(lang: Lang): "/" | "/es" | "/en" {
+  return lang === "pt" ? "/" : lang === "es" ? "/es" : "/en";
+}
+
+/** Language fixed by the URL (home pages), or undefined for pages without a language prefix. */
+export function langFromPath(pathname: string): Lang | undefined {
+  const p = pathname.replace(/\/+$/, "") || "/";
+  if (p === "/") return "pt";
+  if (p === "/es") return "es";
+  if (p === "/en") return "en";
+  return undefined;
+}
+
+export const htmlLang: Record<Lang, string> = { pt: "pt-BR", es: "es-PY", en: "en" };
+
+export function translate(lang: Lang, k: string) {
+  return dicts[lang][k] ?? dicts.pt[k] ?? k;
+}
+
+export function LanguageProvider({
+  children,
+  routeLang,
+}: {
+  children: ReactNode;
+  routeLang?: Lang;
+}) {
+  const [storedLang, setLangState] = useState<Lang>(routeLang ?? "pt");
+  const lang = routeLang ?? storedLang;
+
+  // Pages without a language prefix (legal pages) use the last chosen language.
   useEffect(() => {
+    if (routeLang) {
+      setLangState(routeLang);
+      try {
+        localStorage.setItem("ps-lang", routeLang);
+      } catch {
+        // ignore
+      }
+      return;
+    }
     try {
       const saved = localStorage.getItem("ps-lang") as Lang | null;
       if (saved === "pt" || saved === "es" || saved === "en") setLangState(saved);
     } catch {
       // ignore
     }
-  }, []);
+  }, [routeLang]);
 
   useEffect(() => {
     if (typeof document !== "undefined") {
-      document.documentElement.lang = { pt: "pt-BR", es: "es-PY", en: "en" }[lang];
+      document.documentElement.lang = htmlLang[lang];
     }
   }, [lang]);
 
@@ -354,7 +399,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   };
 
-  const t = (k: string) => dicts[lang][k] ?? dicts.pt[k] ?? k;
+  const t = (k: string) => translate(lang, k);
 
   return <LangCtx.Provider value={{ lang, setLang, t }}>{children}</LangCtx.Provider>;
 }

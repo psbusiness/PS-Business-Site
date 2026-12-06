@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AvisoLegalRouteImport } from './routes/aviso-legal'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as EmpresasRouteImport } from './routes/empresas'
+import { Route as EnRouteImport } from './routes/en'
+import { Route as EsRouteImport } from './routes/es'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as TermosRouteImport } from './routes/termos'
@@ -37,6 +39,16 @@ const EmpresasRoute = EmpresasRouteImport.update({
   path: '/empresas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const EnRoute = EnRouteImport.update({
+  id: '/en',
+  path: '/en',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EsRoute = EsRouteImport.update({
+  id: '/es',
+  path: '/es',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
   id: '/privacidade',
   path: '/privacidade',
@@ -58,6 +70,8 @@ export interface FileRoutesByFullPath {
   '/aviso-legal': typeof AvisoLegalRoute
   '/contato': typeof ContatoRoute
   '/empresas': typeof EmpresasRoute
+  '/en': typeof EnRoute
+  '/es': typeof EsRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
@@ -67,6 +81,8 @@ export interface FileRoutesByTo {
   '/aviso-legal': typeof AvisoLegalRoute
   '/contato': typeof ContatoRoute
   '/empresas': typeof EmpresasRoute
+  '/en': typeof EnRoute
+  '/es': typeof EsRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
@@ -77,6 +93,8 @@ export interface FileRoutesById {
   '/aviso-legal': typeof AvisoLegalRoute
   '/contato': typeof ContatoRoute
   '/empresas': typeof EmpresasRoute
+  '/en': typeof EnRoute
+  '/es': typeof EsRoute
   '/privacidade': typeof PrivacidadeRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
@@ -88,6 +106,8 @@ export interface FileRouteTypes {
     | '/aviso-legal'
     | '/contato'
     | '/empresas'
+    | '/en'
+    | '/es'
     | '/privacidade'
     | '/sobre'
     | '/termos'
@@ -97,6 +117,8 @@ export interface FileRouteTypes {
     | '/aviso-legal'
     | '/contato'
     | '/empresas'
+    | '/en'
+    | '/es'
     | '/privacidade'
     | '/sobre'
     | '/termos'
@@ -106,6 +128,8 @@ export interface FileRouteTypes {
     | '/aviso-legal'
     | '/contato'
     | '/empresas'
+    | '/en'
+    | '/es'
     | '/privacidade'
     | '/sobre'
     | '/termos'
@@ -116,6 +140,8 @@ export interface RootRouteChildren {
   AvisoLegalRoute: typeof AvisoLegalRoute
   ContatoRoute: typeof ContatoRoute
   EmpresasRoute: typeof EmpresasRoute
+  EnRoute: typeof EnRoute
+  EsRoute: typeof EsRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   SobreRoute: typeof SobreRoute
   TermosRoute: typeof TermosRoute
@@ -151,6 +177,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof EmpresasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/en': {
+      id: '/en'
+      path: '/en'
+      fullPath: '/en'
+      preLoaderRoute: typeof EnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/es': {
+      id: '/es'
+      path: '/es'
+      fullPath: '/es'
+      preLoaderRoute: typeof EsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/privacidade': {
       id: '/privacidade'
       path: '/privacidade'
@@ -180,6 +220,8 @@ const rootRouteChildren: RootRouteChildren = {
   AvisoLegalRoute: AvisoLegalRoute,
   ContatoRoute: ContatoRoute,
   EmpresasRoute: EmpresasRoute,
+  EnRoute: EnRoute,
+  EsRoute: EsRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   SobreRoute: SobreRoute,
   TermosRoute: TermosRoute,

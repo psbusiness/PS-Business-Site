@@ -3,7 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { BackToTop } from "@/components/BackToTop";
-import { useT } from "@/i18n";
+import { homePath, useT } from "@/i18n";
 
 export function LegalLayout({
   tag,
@@ -16,7 +16,7 @@ export function LegalLayout({
   updated: string;
   children: ReactNode;
 }) {
-  const { t } = useT();
+  const { t, lang } = useT();
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
@@ -24,9 +24,7 @@ export function LegalLayout({
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <div className="flex items-center gap-3 mb-8">
             <span className="h-px w-12 bg-gold" />
-            <span className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
-              {tag}
-            </span>
+            <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">{tag}</span>
           </div>
           <h1 className="font-display text-4xl md:text-5xl leading-tight tracking-tight text-balance">
             {title}
@@ -41,7 +39,7 @@ export function LegalLayout({
           {children}
           <div className="pt-10">
             <Link
-              to="/"
+              to={homePath(lang)}
               className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-gold-soft hover:text-gold transition-colors"
             >
               ← {t("legal.back")}

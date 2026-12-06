@@ -20,14 +20,19 @@ export const en: Record<string, string> = {
   "tag.opExcellence": "Operational excellence",
   "tag.globalMindset": "Global mindset",
   "tag.positioning": "Our positioning",
+  "meta.title": "PS Business Group — Connections that drive the future",
+  "meta.description":
+    "Binational business group (Brazil and Paraguay) with 10 companies in logistics, agribusiness, education, sports, capital, real estate, travel, legal, automotive and lifestyle.",
   "home.hero.title.a": "Connections that",
   "home.hero.title.b": "drive",
   "home.hero.title.c": "the future.",
-  "home.hero.subtitle": "Every partnership is more than an agreement: trust, a shared vision and a commitment to sustainable growth.",
+  "home.hero.subtitle":
+    "Every partnership is more than an agreement: trust, a shared vision and a commitment to sustainable growth.",
   "home.hero.ctaCompanies": "Explore our companies",
   "home.hero.ctaAbout": "About the group",
   "home.scroll": "Scroll",
-  "home.principles.lead": "Through a strategic, structured approach, we connect opportunities, develop businesses and strengthen companies across different sectors and markets.",
+  "home.principles.lead":
+    "Through a strategic, structured approach, we connect opportunities, develop businesses and strengthen companies across different sectors and markets.",
   "home.p1.t": "Transparency",
   "home.p1.d": "Clarity at every stage, from the first contact to closing.",
   "home.p2.t": "Security",
@@ -38,25 +43,35 @@ export const en: Record<string, string> = {
   "home.p4.d": "Structured growth with a long-term vision.",
   "home.eco.titleA": "An ecosystem of",
   "home.eco.titleB": "growth",
-  "home.eco.desc": "PS Business Group is more than a business group — it is an ecosystem ready to navigate complex environments and deliver consistent impact.",
+  "home.eco.desc":
+    "PS Business Group is more than a business group — it is an ecosystem ready to navigate complex environments and deliver consistent impact.",
   "home.eco.viewAll": "View all companies",
   "home.mgmt.title": "Integrated management, consistent results.",
-  "home.mgmt.p1": "We take an integrated approach to management, bringing processes, people and technology together to deliver consistent, scalable results.",
-  "home.mgmt.p2": "Our operations span multiple sectors, with a focus on business management, strategic investments, business expansion, corporate structuring and operational intelligence.",
-  "home.mgmt.p3": "Beyond managing companies, we build systems that operate reliably and predictably, with growth at their core.",
+  "home.mgmt.p1":
+    "We take an integrated approach to management, bringing processes, people and technology together to deliver consistent, scalable results.",
+  "home.mgmt.p2":
+    "Our operations span multiple sectors, with a focus on business management, strategic investments, business expansion, corporate structuring and operational intelligence.",
+  "home.mgmt.p3":
+    "Beyond managing companies, we build systems that operate reliably and predictably, with growth at their core.",
   "home.cta.title.a": "We are building more than companies.",
   "home.cta.title.b": "We are building a presence.",
-  "home.cta.desc": "Every city, a new possibility. Every market, a new strategy. Every move, a new foundation.",
+  "home.cta.desc":
+    "Every city, a new possibility. Every market, a new strategy. Every move, a new foundation.",
   "home.cta.btn": "Contact the group",
   "about.hero.title.a": "Business intelligence, efficient management,",
   "about.hero.title.b": "long-term vision",
-  "about.p1": "At PS Business Group, we believe every partnership is more than an agreement. It represents trust, a shared vision and a commitment to sustainable growth.",
-  "about.p2": "Through a strategic, structured approach, we connect opportunities, develop businesses and strengthen companies across different sectors and markets. Our model is built on business intelligence, efficient management and a long-term vision.",
-  "about.p3": "We build bridges between markets, connect ideas to results and turn potential into real value. PS Business Group is more than a business group — it is an ecosystem of growth, ready to navigate complex environments and deliver consistent impact.",
+  "about.p1":
+    "At PS Business Group, we believe every partnership is more than an agreement. It represents trust, a shared vision and a commitment to sustainable growth.",
+  "about.p2":
+    "Through a strategic, structured approach, we connect opportunities, develop businesses and strengthen companies across different sectors and markets. Our model is built on business intelligence, efficient management and a long-term vision.",
+  "about.p3":
+    "We build bridges between markets, connect ideas to results and turn potential into real value. PS Business Group is more than a business group — it is an ecosystem of growth, ready to navigate complex environments and deliver consistent impact.",
   "about.p4": "We move forward with purpose, building connections that drive the future.",
   "about.op.title": "Every detail reflects organization, efficiency and excellence.",
-  "about.op.p1": "Our corporate environment reflects the standard we apply across all our companies and operations. We take an integrated approach to management, bringing processes, people and technology together.",
-  "about.op.p2": "A strong group's foundation lies in its ability to organize, standardize and continuously evolve.",
+  "about.op.p1":
+    "Our corporate environment reflects the standard we apply across all our companies and operations. We take an integrated approach to management, bringing processes, people and technology together.",
+  "about.op.p2":
+    "A strong group's foundation lies in its ability to organize, standardize and continuously evolve.",
   "about.op.l1": "Business management",
   "about.op.l2": "Strategic investments",
   "about.op.l3": "Business expansion",
@@ -64,8 +79,10 @@ export const en: Record<string, string> = {
   "about.op.l5": "Operational intelligence",
   "about.global.titleA": "Binational operations,",
   "about.global.titleB": "international vision",
-  "about.global.p1": "PS Business Group was founded with a global mindset, ready to operate in different markets and identify opportunities others have yet to see.",
-  "about.global.p2": "With a strategic presence and binational operations, we connect businesses, expand operations and develop projects focused on sustainable expansion.",
+  "about.global.p1":
+    "PS Business Group was founded with a global mindset, ready to operate in different markets and identify opportunities others have yet to see.",
+  "about.global.p2":
+    "With a strategic presence and binational operations, we connect businesses, expand operations and develop projects focused on sustainable expansion.",
   "about.global.b1.t": "Think globally",
   "about.global.b1.d": "Identify opportunities others have yet to see.",
   "about.global.b2.t": "Act strategically",
@@ -78,12 +95,14 @@ export const en: Record<string, string> = {
   "companies.tag": "Group companies",
   "companies.titleA": "An ecosystem of",
   "companies.titleB": "growth",
-  "companies.desc": "We connect opportunities, develop businesses and strengthen companies across different sectors and markets — all guided by the same principles of transparency, security, performance and strategic expansion.",
+  "companies.desc":
+    "We connect opportunities, develop businesses and strengthen companies across different sectors and markets — all guided by the same principles of transparency, security, performance and strategic expansion.",
   "companies.visit": "Visit website",
   "companies.initials": "Initials",
   "contact.titleA": "Connections that",
   "contact.titleB": "drive the future",
-  "contact.lead": "For partnerships, business opportunities or press inquiries, leave us a message. Every partnership is more than an agreement.",
+  "contact.lead":
+    "For partnerships, business opportunities or press inquiries, leave us a message. Every partnership is more than an agreement.",
   "contact.email": "Email",
   "contact.region": "Operations",
   "contact.regionV": "Binational · Brazil · Paraguay",
@@ -103,14 +122,16 @@ export const en: Record<string, string> = {
   "contact.privacy.link": "Privacy Policy",
   "footer.cookies": "Cookie preferences",
   "common.newTab": "(opens in a new tab)",
-  "contact.err.send": "Your message could not be sent right now. Please try again or email contato@psbusinessgroup.com.br.",
+  "contact.err.send":
+    "Your message could not be sent right now. Please try again or email contato@psbusinessgroup.com.br.",
   "contact.err.generic": "Invalid field.",
   "contact.err.nome": "Enter your name (at least 2 characters).",
   "contact.err.empresa": "Company name is too long.",
   "contact.err.email": "Enter a valid email address.",
   "contact.err.assunto": "Enter a subject (at least 3 characters).",
   "contact.err.msg": "Your message must contain between 10 and 2000 characters.",
-  "footer.tagline": "Connections that drive the future. Business intelligence, efficient management and a long-term vision across different sectors and markets.",
+  "footer.tagline":
+    "Connections that drive the future. Business intelligence, efficient management and a long-term vision across different sectors and markets.",
   "footer.nav": "Navigation",
   "footer.contact": "Contact",
   "footer.location": "Brazil · Paraguay",
@@ -121,7 +142,8 @@ export const en: Record<string, string> = {
   "footer.rights": "All rights reserved.",
   "footer.building": "Building a presence.",
   "footer.subtitle": "GROUP",
-  "cookies.text": "We use cookies to improve your experience, analyze traffic and personalize content, in accordance with applicable data protection laws (Brazil's LGPD / Paraguay's Law No. 6,534/20).",
+  "cookies.text":
+    "We use cookies to improve your experience, analyze traffic and personalize content, in accordance with applicable data protection laws (Brazil's LGPD / Paraguay's Law No. 6,534/20).",
   "cookies.accept": "Accept",
   "cookies.reject": "Reject",
   "cookies.more": "Learn more",
