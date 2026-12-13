@@ -31,10 +31,10 @@ export function SiteFooter() {
             </p>
             <p className="mt-4 text-sm text-foreground/80">
               <a
-                href="mailto:contato@psbusinessgroup.com.br"
+                href="mailto:contato@psbusiness.com.br"
                 className="hover:text-foreground underline-offset-4 hover:underline"
               >
-                contato@psbusinessgroup.com.br
+                contato@psbusiness.com.br
               </a>
               <br />
               {t("footer.location")}
