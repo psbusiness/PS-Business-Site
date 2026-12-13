@@ -138,7 +138,7 @@ const pt: Dict = {
   "footer.cookies": "Preferências de cookies",
   "common.newTab": "(abre em nova aba)",
   "contact.err.send":
-    "Não foi possível enviar agora. Tente novamente ou escreva para contato@psbusinessgroup.com.br.",
+    "Não foi possível enviar agora. Tente novamente ou escreva para contato@psbusiness.com.br.",
   "contact.err.generic": "Campo inválido.",
   "contact.err.nome": "Informe seu nome (mínimo 2 caracteres).",
   "contact.err.empresa": "Nome da empresa muito longo.",
@@ -298,7 +298,7 @@ const es: Dict = {
   "footer.cookies": "Preferencias de cookies",
   "common.newTab": "(se abre en una pestaña nueva)",
   "contact.err.send":
-    "No se pudo enviar ahora. Intente de nuevo o escriba a contato@psbusinessgroup.com.br.",
+    "No se pudo enviar ahora. Intente de nuevo o escriba a contato@psbusiness.com.br.",
   "contact.err.generic": "Campo inválido.",
   "contact.err.nome": "Ingrese su nombre (mínimo 2 caracteres).",
   "contact.err.empresa": "Nombre de empresa demasiado largo.",

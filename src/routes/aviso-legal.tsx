@@ -43,8 +43,8 @@ function Pt() {
         <strong>Atuação:</strong> Brasil e Paraguai.
         <br />
         <strong>Contato institucional:</strong>{" "}
-        <a href="mailto:contato@psbusinessgroup.com.br" className="text-gold-soft underline">
-          contato@psbusinessgroup.com.br
+        <a href="mailto:contato@psbusiness.com.br" className="text-gold-soft underline">
+          contato@psbusiness.com.br
         </a>
       </p>
       <p>
@@ -95,8 +95,8 @@ function Pt() {
       <p>
         O PS Business adota políticas de governança, prevenção a fraudes, compliance anticorrupção e
         código de conduta. Relatos de eventuais condutas em desacordo podem ser encaminhados a{" "}
-        <a href="mailto:contato@psbusinessgroup.com.br" className="text-gold-soft underline">
-          contato@psbusinessgroup.com.br
+        <a href="mailto:contato@psbusiness.com.br" className="text-gold-soft underline">
+          contato@psbusiness.com.br
         </a>
         , com garantia de sigilo e não retaliação.
       </p>
@@ -144,8 +144,8 @@ function Es() {
         <strong>Naturaleza:</strong> grupo empresarial con actuación binacional Brasil — Paraguay.
         <br />
         <strong>Contacto:</strong>{" "}
-        <a href="mailto:contato@psbusinessgroup.com.br" className="text-gold-soft underline">
-          contato@psbusinessgroup.com.br
+        <a href="mailto:contato@psbusiness.com.br" className="text-gold-soft underline">
+          contato@psbusiness.com.br
         </a>
       </p>
       <p>
@@ -186,8 +186,8 @@ function Es() {
       <p>
         Adoptamos políticas de gobernanza, prevención de fraudes y código de conducta. Relatos
         pueden enviarse a{" "}
-        <a href="mailto:contato@psbusinessgroup.com.br" className="text-gold-soft underline">
-          contato@psbusinessgroup.com.br
+        <a href="mailto:contato@psbusiness.com.br" className="text-gold-soft underline">
+          contato@psbusiness.com.br
         </a>{" "}
         con garantía de sigilo y no represalia.
       </p>

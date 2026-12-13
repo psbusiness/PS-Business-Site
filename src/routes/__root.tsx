@@ -74,7 +74,7 @@ export const Route = createRootRoute({
           logo: "https://storage.googleapis.com/gpt-engineer-file-uploads/Vp46e3IjKETKAi2tCDp1ZEMcc382/social-images/social-1776567463821-Oficial_-_PS_Business_Group_-_Horizontal.webp",
           description:
             "Grupo empresarial binacional (Brasil e Paraguai) reunindo empresas de excelência em logística, agronegócio, educação, esporte, capital, real estate, viagens, jurídico e mais.",
-          email: "contato@psbusinessgroup.com.br",
+          email: "contato@psbusiness.com.br",
           areaServed: [
             { "@type": "Country", name: "Brasil" },
             { "@type": "Country", name: "Paraguai" },
@@ -83,7 +83,7 @@ export const Route = createRootRoute({
             {
               "@type": "ContactPoint",
               contactType: "customer service",
-              email: "contato@psbusinessgroup.com.br",
+              email: "contato@psbusiness.com.br",
               availableLanguage: ["pt-BR", "es", "en"],
               areaServed: ["BR", "PY"],
             },

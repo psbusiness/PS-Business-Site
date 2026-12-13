@@ -30,7 +30,7 @@ const fadeUpSimple = {
 
 type FieldErrors = Partial<Record<keyof z.infer<typeof contactSchema>, string>>;
 
-const CONTACT_EMAIL = "contato@psbusinessgroup.com.br";
+const CONTACT_EMAIL = "contato@psbusiness.com.br";
 
 export function HomePage() {
   const { t } = useT();

@@ -20,11 +20,11 @@ Não foram abertos: `termos.tsx`, `aviso-legal.tsx`, `legal-en.tsx`, `styles.css
 
 ## Prioridade alta
 
-1. **Formulário pode perder contatos sem avisar.** O envio ao Google Forms usa `no-cors`, então o site mostra "enviado" mesmo que o Google não tenha recebido (o `roadmap.md` registra que o recebimento não foi confirmado). O e-mail `contato@psbusinessgroup.com.br` só aparece na mensagem de erro e nas páginas legais. Não há WhatsApp nem telefone.
+1. **Formulário pode perder contatos sem avisar.** O envio ao Google Forms usa `no-cors`, então o site mostra "enviado" mesmo que o Google não tenha recebido (o `roadmap.md` registra que o recebimento não foi confirmado). O e-mail `contato@psbusiness.com.br` só aparece na mensagem de erro e nas páginas legais. Não há WhatsApp nem telefone.
 2. **Conteúdo binacional pronto, mas não exibido.** As chaves `about.global.*`, `home.cta.*`, `contact.email`, `contact.region`, `contact.group` e `footer.location` existem em PT/ES/EN e nenhuma tela as usa. Título e JSON-LD dizem "grupo brasileiro"; o `llms.txt` diz "binacional Brasil — Paraguai".
 3. **Idiomas não indexáveis.** O idioma é trocado só no navegador (SSR sempre em PT), sem URLs por idioma e sem `hreflang`.
 4. **Revisão jurídica da privacidade.** A política cita a Ley 6.534/20 como lei geral de dados do Paraguai (trata de dados crediticios); não traz razão social, CNPJ, endereço nem encarregado (DPO); lista dados que o site não coleta (telefone, cargo, currículo); afirma controles (MFA, backups, monitoramento) que precisam ser verdadeiros; não nomeia Google Forms e Google Analytics; promete "gerenciar preferências" sem como reabrir o banner.
-5. **Domínio.** `canonical`, `og:url`, sitemap e JSON-LD apontam para `psbusiness.lovable.app`, enquanto o e-mail usa `psbusinessgroup.com.br`.
+5. **Domínio.** `canonical`, `og:url`, sitemap e JSON-LD apontam para `psbusiness.lovable.app`, enquanto o e-mail usa `psbusiness.com.br`.
 
 ## Prioridade média
 
