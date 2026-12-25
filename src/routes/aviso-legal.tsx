@@ -14,7 +14,10 @@ export const Route = createFileRoute("/aviso-legal")({
       },
       { name: "robots", content: "index, follow" },
       { property: "og:title", content: "Aviso Legal — PS Business Group" },
-      { property: "og:description", content: "Identificação institucional, marcas e conformidade do PS Business Group." },
+      {
+        property: "og:description",
+        content: "Identificação institucional, marcas e conformidade do PS Business Group.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],

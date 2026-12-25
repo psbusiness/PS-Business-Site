@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
  */
 export function useActiveSection(ids: string[], enabled = true) {
   const [active, setActive] = useState<string | null>(null);
+  const idsKey = ids.join(",");
 
   useEffect(() => {
     if (!enabled) {
@@ -12,17 +13,18 @@ export function useActiveSection(ids: string[], enabled = true) {
       return;
     }
 
+    const sectionIds = idsKey ? idsKey.split(",") : [];
     const compute = () => {
       const offset = 170;
       let current: string | null = null;
-      for (const id of ids) {
+      for (const id of sectionIds) {
         const el = document.getElementById(id);
         if (!el) continue;
         if (el.getBoundingClientRect().top - offset <= 0) current = id;
       }
       // Bottom of page: force last section
       if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
-        current = ids[ids.length - 1] ?? current;
+        current = sectionIds[sectionIds.length - 1] ?? current;
       }
       setActive(current);
     };
@@ -34,7 +36,7 @@ export function useActiveSection(ids: string[], enabled = true) {
       window.removeEventListener("scroll", compute);
       window.removeEventListener("resize", compute);
     };
-  }, [ids.join(","), enabled]);
+  }, [idsKey, enabled]);
 
   return active;
 }
