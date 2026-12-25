@@ -49,7 +49,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   to={home}
-                  className="text-foreground/80 hover:text-foreground transition-colors duration-300"
+                  className="inline-flex min-h-6 items-center text-foreground/80 hover:text-foreground transition-colors duration-300"
                 >
                   {t("nav.home")}
                 </Link>
@@ -57,7 +57,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href={homeHref("empresas")}
-                  className="text-foreground/80 hover:text-foreground transition-colors duration-300"
+                  className="inline-flex min-h-6 items-center text-foreground/80 hover:text-foreground transition-colors duration-300"
                 >
                   {t("nav.companies")}
                 </a>
@@ -65,7 +65,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href={homeHref("sobre")}
-                  className="text-foreground/80 hover:text-foreground transition-colors duration-300"
+                  className="inline-flex min-h-6 items-center text-foreground/80 hover:text-foreground transition-colors duration-300"
                 >
                   {t("nav.about")}
                 </a>
@@ -73,7 +73,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href={homeHref("contato")}
-                  className="text-foreground/80 hover:text-foreground transition-colors duration-300"
+                  className="inline-flex min-h-6 items-center text-foreground/80 hover:text-foreground transition-colors duration-300"
                 >
                   {t("nav.contact")}
                 </a>
@@ -89,7 +89,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   to="/privacidade"
-                  className="text-foreground/80 hover:text-foreground transition-colors duration-300"
+                  className="inline-flex min-h-6 items-center text-foreground/80 hover:text-foreground transition-colors duration-300"
                 >
                   {t("footer.privacy")}
                 </Link>
@@ -97,7 +97,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   to="/termos"
-                  className="text-foreground/80 hover:text-foreground transition-colors duration-300"
+                  className="inline-flex min-h-6 items-center text-foreground/80 hover:text-foreground transition-colors duration-300"
                 >
                   {t("footer.terms")}
                 </Link>
@@ -105,7 +105,7 @@ export function SiteFooter() {
               <li>
                 <Link
                   to="/aviso-legal"
-                  className="text-foreground/80 hover:text-foreground transition-colors duration-300"
+                  className="inline-flex min-h-6 items-center text-foreground/80 hover:text-foreground transition-colors duration-300"
                 >
                   {t("footer.legalNotice")}
                 </Link>
@@ -114,7 +114,7 @@ export function SiteFooter() {
                 <button
                   type="button"
                   onClick={openCookiePreferences}
-                  className="text-foreground/80 hover:text-foreground transition-colors duration-300 text-left"
+                  className="inline-flex min-h-6 items-center text-foreground/80 hover:text-foreground transition-colors duration-300 text-left"
                 >
                   {t("footer.cookies")}
                 </button>
@@ -133,7 +133,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Instagram"
-              className="text-foreground/80 hover:text-gold-soft hover:scale-110 transition-all duration-300"
+              className="inline-flex size-6 items-center justify-center text-foreground/80 hover:text-gold-soft hover:scale-110 transition-all duration-300"
             >
               <Instagram size={18} />
             </a>
@@ -142,7 +142,7 @@ export function SiteFooter() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="text-foreground/80 hover:text-gold-soft hover:scale-110 transition-all duration-300"
+              className="inline-flex size-6 items-center justify-center text-foreground/80 hover:text-gold-soft hover:scale-110 transition-all duration-300"
             >
               <Linkedin size={18} />
             </a>
