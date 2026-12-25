@@ -60,8 +60,8 @@ export function SiteHeader() {
   };
 
   const linkBase = onDark
-    ? "text-white/60 hover:text-white"
-    : "text-muted-foreground hover:text-foreground";
+    ? "inline-flex min-h-6 items-center text-white/60 hover:text-white"
+    : "inline-flex min-h-6 items-center text-muted-foreground hover:text-foreground";
   const linkActive = onDark ? "text-white font-medium" : "text-foreground font-medium";
 
   const navItems = [

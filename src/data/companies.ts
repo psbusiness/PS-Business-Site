@@ -37,7 +37,7 @@ export const companies: Company[] = [
       "Soluções logísticas integradas com foco em agilidade, rastreabilidade e excelência operacional em escala nacional.",
     descriptionEs:
       "Soluciones logísticas integradas con foco en agilidad, trazabilidad y excelencia operativa a escala nacional.",
-    url: "http://www.liorelogistica.com.br",
+    url: "https://www.liorelogistica.com.br",
     logo: lioreLogo,
     logoBg: "light",
   },
@@ -101,7 +101,7 @@ export const companies: Company[] = [
       "Alocação patrimonial sofisticada e investimentos de longo prazo guiados por disciplina, análise e visão estratégica.",
     descriptionEs:
       "Asignación patrimonial sofisticada e inversiones de largo plazo guiadas por disciplina, análisis y visión estratégica.",
-    url: "http://www.stellaaureacapital.com.br",
+    url: "https://www.stellaaureacapital.com.br",
     logo: stellaLogo,
     logoBg: "light",
   },
@@ -117,7 +117,7 @@ export const companies: Company[] = [
       "Empreendimentos imobiliários com curadoria arquitetônica e localização estratégica para investidores e moradores exigentes.",
     descriptionEs:
       "Emprendimientos inmobiliarios con curaduría arquitectónica y ubicación estratégica para inversores y residentes exigentes.",
-    url: "http://www.horinrealestate.com.br",
+    url: "https://www.horinrealestate.com.br",
     logo: horinLogo,
     logoBg: "dark",
   },
@@ -133,7 +133,7 @@ export const companies: Company[] = [
       "Viagens sob medida e experiências autorais ao redor do mundo para clientes que buscam o extraordinário.",
     descriptionEs:
       "Viajes a medida y experiencias de autor alrededor del mundo para clientes que buscan lo extraordinario.",
-    url: "http://www.vinceretravel.com.br",
+    url: "https://www.vinceretravel.com.br",
     logo: vincereLogo,
     logoBg: "dark",
   },
@@ -181,7 +181,7 @@ export const companies: Company[] = [
       "Marca autoral com identidade forte, unindo design, atitude e presença em produtos que traduzem performance e estilo.",
     descriptionEs:
       "Marca de autor con identidad fuerte, uniendo diseño, actitud y presencia en productos que traducen rendimiento y estilo.",
-    url: "http://www.whitetigeroficial.com.br/",
+    url: "https://www.whitetigeroficial.com.br/",
     logo: whiteTigerLogo,
     logoBg: "dark",
   },

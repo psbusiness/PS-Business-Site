@@ -22,7 +22,7 @@ export function LanguageSwitcher({ onDark = false }: { onDark?: boolean }) {
       key={l}
       type="button"
       onClick={() => choose(l)}
-      className={`text-xs uppercase tracking-[0.25em] transition-colors duration-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft ${lang === l ? `${active} font-medium` : base}`}
+      className={`inline-flex min-h-6 min-w-6 items-center justify-center text-xs uppercase tracking-[0.25em] transition-colors duration-300 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft ${lang === l ? `${active} font-medium` : base}`}
       aria-pressed={lang === l}
       aria-label={labels[l]}
       lang={l === "pt" ? "pt-BR" : l === "es" ? "es" : "en"}
