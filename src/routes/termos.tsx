@@ -14,7 +14,10 @@ export const Route = createFileRoute("/termos")({
       },
       { name: "robots", content: "index, follow" },
       { property: "og:title", content: "Termos de Uso — PS Business Group" },
-      { property: "og:description", content: "Condições de uso, direitos e deveres no site do PS Business Group." },
+      {
+        property: "og:description",
+        content: "Condições de uso, direitos e deveres no site do PS Business Group.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
