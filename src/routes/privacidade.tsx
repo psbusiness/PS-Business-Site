@@ -51,8 +51,8 @@ function Pt() {
         <strong>Atuação:</strong> Brasil e Paraguai
         <br />
         <strong>E-mail institucional:</strong>{" "}
-        <a href="mailto:contato@psbusinessgroup.com.br" className="text-gold-soft underline">
-          contato@psbusinessgroup.com.br
+        <a href="mailto:contato@psbusiness.com.br" className="text-gold-soft underline">
+          contato@psbusiness.com.br
         </a>
       </p>
 
@@ -198,8 +198,8 @@ function Pt() {
       </ul>
       <p>
         Para exercer seus direitos, envie sua solicitação para{" "}
-        <a href="mailto:contato@psbusinessgroup.com.br" className="text-gold-soft underline">
-          contato@psbusinessgroup.com.br
+        <a href="mailto:contato@psbusiness.com.br" className="text-gold-soft underline">
+          contato@psbusiness.com.br
         </a>
         . Responderemos no prazo legal de até 15 dias.
       </p>
@@ -218,8 +218,8 @@ function Pt() {
       </h2>
       <p>
         Em cumprimento ao art. 41 da LGPD, o PS Business Group disponibiliza o canal{" "}
-        <a href="mailto:contato@psbusinessgroup.com.br" className="text-gold-soft underline">
-          contato@psbusinessgroup.com.br
+        <a href="mailto:contato@psbusiness.com.br" className="text-gold-soft underline">
+          contato@psbusiness.com.br
         </a>{" "}
         para receber comunicações de Titulares e da ANPD.
       </p>
@@ -268,8 +268,8 @@ function Es() {
         <strong>Actuación:</strong> Brasil y Paraguay
         <br />
         <strong>Contacto:</strong>{" "}
-        <a href="mailto:contato@psbusinessgroup.com.br" className="text-gold-soft underline">
-          contato@psbusinessgroup.com.br
+        <a href="mailto:contato@psbusiness.com.br" className="text-gold-soft underline">
+          contato@psbusiness.com.br
         </a>
       </p>
 
@@ -335,8 +335,8 @@ function Es() {
       <p>
         Usted puede solicitar acceso, rectificación, actualización, supresión o portabilidad de sus
         datos, así como revocar el consentimiento y oponerse al tratamiento, escribiendo a{" "}
-        <a href="mailto:contato@psbusinessgroup.com.br" className="text-gold-soft underline">
-          contato@psbusinessgroup.com.br
+        <a href="mailto:contato@psbusiness.com.br" className="text-gold-soft underline">
+          contato@psbusiness.com.br
         </a>
         . Responderemos en un plazo razonable conforme a la ley aplicable.
       </p>

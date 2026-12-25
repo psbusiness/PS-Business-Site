@@ -123,7 +123,7 @@ export const en: Record<string, string> = {
   "footer.cookies": "Cookie preferences",
   "common.newTab": "(opens in a new tab)",
   "contact.err.send":
-    "Your message could not be sent right now. Please try again or email contato@psbusinessgroup.com.br.",
+    "Your message could not be sent right now. Please try again or email contato@psbusiness.com.br.",
   "contact.err.generic": "Invalid field.",
   "contact.err.nome": "Enter your name (at least 2 characters).",
   "contact.err.empresa": "Company name is too long.",

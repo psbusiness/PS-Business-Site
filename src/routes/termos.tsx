@@ -151,8 +151,8 @@ function Pt() {
       <h2 className="font-display text-2xl mt-10">12. Contato</h2>
       <p>
         Dúvidas sobre estes Termos podem ser enviadas para{" "}
-        <a href="mailto:contato@psbusinessgroup.com.br" className="text-gold-soft underline">
-          contato@psbusinessgroup.com.br
+        <a href="mailto:contato@psbusiness.com.br" className="text-gold-soft underline">
+          contato@psbusiness.com.br
         </a>
         .
       </p>
@@ -249,8 +249,8 @@ function Es() {
       <h2 className="font-display text-2xl mt-10">11. Contacto</h2>
       <p>
         Consultas:{" "}
-        <a href="mailto:contato@psbusinessgroup.com.br" className="text-gold-soft underline">
-          contato@psbusinessgroup.com.br
+        <a href="mailto:contato@psbusiness.com.br" className="text-gold-soft underline">
+          contato@psbusiness.com.br
         </a>
         .
       </p>

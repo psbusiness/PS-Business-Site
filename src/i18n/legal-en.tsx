@@ -1,6 +1,6 @@
 import { LegalLayout } from "@/components/LegalLayout";
 
-const email = <a href="mailto:contato@psbusinessgroup.com.br" className="text-gold-soft underline">contato@psbusinessgroup.com.br</a>;
+const email = <a href="mailto:contato@psbusiness.com.br" className="text-gold-soft underline">contato@psbusiness.com.br</a>;
 const privacy = <a href="/privacidade" className="text-gold-soft underline">Privacy Policy</a>;
 const terms = <a href="/termos" className="text-gold-soft underline">Terms of Use</a>;
 const heading = "font-display text-2xl mt-10";
