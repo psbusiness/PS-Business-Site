@@ -53,365 +53,364 @@ export function HomePage() {
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
 
-      {/* HERO */}
-      <section
-        id="conteudo"
-        className="relative bg-noir text-foreground overflow-hidden min-h-[100svh] flex items-center -scroll-mt-4"
-      >
-        <div
-          className="absolute inset-0 bg-cover bg-center scale-105"
-          style={{ backgroundImage: `url(${skylineBg})` }}
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/25 to-black/90"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent"
-          aria-hidden="true"
-        />
+      <main id="conteudo">
+        {/* HERO */}
+        <section className="relative bg-noir text-foreground overflow-hidden min-h-[100svh] flex items-center -scroll-mt-4">
+          <div
+            className="absolute inset-0 bg-cover bg-center scale-105"
+            style={{ backgroundImage: `url(${skylineBg})` }}
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/25 to-black/90"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/30 to-transparent"
+            aria-hidden="true"
+          />
 
-        <div className="relative w-full max-w-7xl mx-auto px-6 lg:px-12 pt-36 pb-24 sm:pt-44 sm:pb-32 lg:pt-40 lg:pb-40">
-          <div className="max-w-3xl">
+          <div className="relative w-full max-w-7xl mx-auto px-6 lg:px-12 pt-36 pb-24 sm:pt-44 sm:pb-32 lg:pt-40 lg:pb-40">
+            <div className="max-w-3xl">
+              <motion.div
+                initial="hidden"
+                animate="visible"
+                custom={0}
+                variants={fadeUp}
+                className="flex items-center gap-3 mb-8"
+              >
+                <span className="h-px w-12 bg-gold" />
+                <span className="text-xs uppercase tracking-[0.3em] text-gold-soft">
+                  {t("tag.group")}
+                </span>
+              </motion.div>
+
+              <motion.h1
+                initial={{ opacity: 1, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
+                className="font-display text-[clamp(3rem,8vw,7rem)] leading-[0.92] tracking-tight text-balance"
+              >
+                {t("home.hero.title.a")}{" "}
+                <span className="italic text-gold-soft">{t("home.hero.title.b")}</span>{" "}
+                {t("home.hero.title.c")}
+              </motion.h1>
+
+              <motion.p
+                initial={{ opacity: 1, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] as const }}
+                className="mt-10 max-w-xl text-lg sm:text-xl text-white/75 leading-relaxed text-pretty"
+              >
+                {t("home.hero.subtitle")}
+              </motion.p>
+
+              <motion.div
+                initial="hidden"
+                animate="visible"
+                custom={3}
+                variants={fadeUp}
+                className="mt-12 flex flex-wrap items-center gap-5"
+              >
+                <a
+                  href="#empresas"
+                  className="group inline-flex items-center gap-3 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm uppercase tracking-[0.2em] hover:shadow-gold transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft"
+                >
+                  {t("home.hero.ctaCompanies")}
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">
+                    →
+                  </span>
+                </a>
+                <a
+                  href="#sobre"
+                  className="inline-flex items-center gap-3 border border-white/30 text-white px-8 py-4 text-sm uppercase tracking-[0.2em] hover:bg-white/8 hover:border-gold-soft/60 transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft"
+                >
+                  {t("home.hero.ctaAbout")}
+                </a>
+              </motion.div>
+            </div>
+          </div>
+        </section>
+
+        {/* PRINCÍPIOS */}
+        <section className="py-28 lg:py-36">
+          <div className="max-w-6xl mx-auto px-6 lg:px-12">
             <motion.div
               initial="hidden"
-              animate="visible"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
               custom={0}
               variants={fadeUp}
-              className="flex items-center gap-3 mb-8"
             >
-              <span className="h-px w-12 bg-gold" />
-              <span className="text-xs uppercase tracking-[0.3em] text-gold-soft">
-                {t("tag.group")}
-              </span>
+              <div className="flex items-center gap-3 mb-10">
+                <span className="h-px w-12 bg-gold" />
+                <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
+                  {t("tag.principles")}
+                </span>
+              </div>
+              <h2 className="font-display text-2xl md:text-3xl lg:text-4xl leading-snug text-balance max-w-4xl text-foreground/90 font-normal">
+                {t("home.principles.lead")}
+              </h2>
             </motion.div>
 
-            <motion.h1
-              initial={{ opacity: 1, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
-              className="font-display text-[clamp(3rem,8vw,7rem)] leading-[0.92] tracking-tight text-balance"
-            >
-              {t("home.hero.title.a")}{" "}
-              <span className="italic text-gold-soft">{t("home.hero.title.b")}</span>{" "}
-              {t("home.hero.title.c")}
-            </motion.h1>
+            <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-border/50">
+              {[
+                { n: "01", t: t("home.p1.t"), d: t("home.p1.d") },
+                { n: "02", t: t("home.p2.t"), d: t("home.p2.d") },
+                { n: "03", t: t("home.p3.t"), d: t("home.p3.d") },
+                { n: "04", t: t("home.p4.t"), d: t("home.p4.d") },
+              ].map((p, i) => (
+                <motion.div
+                  key={p.n}
+                  initial="hidden"
+                  whileInView="visible"
+                  viewport={{ once: true, margin: "-50px" }}
+                  custom={i}
+                  variants={fadeUp}
+                  className="bg-background p-8 lg:p-10 group hover:bg-card transition-colors duration-500"
+                >
+                  <div className="font-display text-gold-soft text-sm tracking-[0.3em] mb-6 group-hover:text-foreground transition-colors duration-500">
+                    {p.n}
+                  </div>
+                  <h3 className="font-display text-2xl mb-3">{p.t}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{p.d}</p>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        </section>
 
-            <motion.p
-              initial={{ opacity: 1, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] as const }}
-              className="mt-10 max-w-xl text-lg sm:text-xl text-white/75 leading-relaxed text-pretty"
-            >
-              {t("home.hero.subtitle")}
-            </motion.p>
-
+        {/* SOBRE */}
+        <section id="sobre" className="bg-cream py-28 lg:py-36 -scroll-mt-4">
+          <div className="max-w-6xl mx-auto px-6 lg:px-12">
             <motion.div
               initial="hidden"
-              animate="visible"
-              custom={3}
-              variants={fadeUp}
-              className="mt-12 flex flex-wrap items-center gap-5"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+              variants={fadeUpSimple}
             >
-              <a
-                href="#empresas"
-                className="group inline-flex items-center gap-3 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm uppercase tracking-[0.2em] hover:shadow-gold transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft"
-              >
-                {t("home.hero.ctaCompanies")}
-                <span className="transition-transform duration-300 group-hover:translate-x-1">
-                  →
+              <div className="flex items-center gap-3 mb-8">
+                <span className="h-px w-12 bg-gold" />
+                <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
+                  {t("tag.about")}
                 </span>
-              </a>
-              <a
-                href="#sobre"
-                className="inline-flex items-center gap-3 border border-white/30 text-white px-8 py-4 text-sm uppercase tracking-[0.2em] hover:bg-white/8 hover:border-gold-soft/60 transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft"
-              >
-                {t("home.hero.ctaAbout")}
-              </a>
+              </div>
+              <h2 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight text-balance max-w-4xl">
+                {t("about.hero.title.a")}{" "}
+                <span className="italic text-gold-soft">{t("about.hero.title.b")}</span>.
+              </h2>
             </motion.div>
-          </div>
-        </div>
-      </section>
 
-      {/* PRINCÍPIOS */}
-      <section className="py-28 lg:py-36">
-        <div className="max-w-6xl mx-auto px-6 lg:px-12">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            custom={0}
-            variants={fadeUp}
-          >
-            <div className="flex items-center gap-3 mb-10">
-              <span className="h-px w-12 bg-gold" />
-              <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                {t("tag.principles")}
-              </span>
-            </div>
-            <h2 className="font-display text-2xl md:text-3xl lg:text-4xl leading-snug text-balance max-w-4xl text-foreground/90 font-normal">
-              {t("home.principles.lead")}
-            </h2>
-          </motion.div>
-
-          <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-border/50">
-            {[
-              { n: "01", t: t("home.p1.t"), d: t("home.p1.d") },
-              { n: "02", t: t("home.p2.t"), d: t("home.p2.d") },
-              { n: "03", t: t("home.p3.t"), d: t("home.p3.d") },
-              { n: "04", t: t("home.p4.t"), d: t("home.p4.d") },
-            ].map((p, i) => (
+            <div className="mt-14 grid md:grid-cols-12 gap-12 items-start">
               <motion.div
-                key={p.n}
                 initial="hidden"
                 whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
-                custom={i}
-                variants={fadeUp}
-                className="bg-background p-8 lg:p-10 group hover:bg-card transition-colors duration-500"
+                viewport={{ once: true }}
+                variants={fadeUpSimple}
+                className="md:col-span-7 space-y-6 text-lg leading-relaxed text-foreground/80"
               >
-                <div className="font-display text-gold-soft text-sm tracking-[0.3em] mb-6 group-hover:text-foreground transition-colors duration-500">
-                  {p.n}
-                </div>
-                <h3 className="font-display text-2xl mb-3">{p.t}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{p.d}</p>
+                <p>{t("about.p1")}</p>
+                <p>{t("about.p2")}</p>
+                <p>{t("about.p3")}</p>
+                <p className="text-gold-soft/80 italic font-display text-xl">{t("about.p4")}</p>
               </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* SOBRE */}
-      <section id="sobre" className="bg-cream py-28 lg:py-36 -scroll-mt-4">
-        <div className="max-w-6xl mx-auto px-6 lg:px-12">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={fadeUpSimple}
-          >
-            <div className="flex items-center gap-3 mb-8">
-              <span className="h-px w-12 bg-gold" />
-              <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                {t("tag.about")}
-              </span>
+              <motion.div
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeUpSimple}
+                className="md:col-span-5"
+              >
+                <div className="overflow-hidden aspect-[4/5] shadow-elegant">
+                  <img
+                    src={officeImg}
+                    alt={t("img.office")}
+                    className="w-full h-full object-cover transition-transform duration-1000 hover:scale-105"
+                    loading="lazy"
+                  />
+                </div>
+              </motion.div>
             </div>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight text-balance max-w-4xl">
-              {t("about.hero.title.a")}{" "}
-              <span className="italic text-gold-soft">{t("about.hero.title.b")}</span>.
-            </h2>
-          </motion.div>
 
-          <div className="mt-14 grid md:grid-cols-12 gap-12 items-start">
             <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeUpSimple}
-              className="md:col-span-7 space-y-6 text-lg leading-relaxed text-foreground/80"
+              className="mt-20 grid md:grid-cols-12 gap-12 items-start"
             >
-              <p>{t("about.p1")}</p>
-              <p>{t("about.p2")}</p>
-              <p>{t("about.p3")}</p>
-              <p className="text-gold-soft/80 italic font-display text-xl">{t("about.p4")}</p>
+              <div className="md:col-span-5">
+                <div className="flex items-center gap-3 mb-6">
+                  <span className="h-px w-12 bg-gold" />
+                  <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
+                    {t("tag.opExcellence")}
+                  </span>
+                </div>
+                <h3 className="font-display text-3xl md:text-4xl leading-tight text-balance">
+                  {t("about.op.title")}
+                </h3>
+              </div>
+              <div className="md:col-span-7 space-y-6 text-base leading-relaxed text-foreground/80">
+                <p>{t("about.op.p1")}</p>
+                <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3 pt-4">
+                  {[
+                    t("about.op.l1"),
+                    t("about.op.l2"),
+                    t("about.op.l3"),
+                    t("about.op.l4"),
+                    t("about.op.l5"),
+                  ].map((item) => (
+                    <li key={item} className="flex items-start gap-3 text-sm">
+                      <span className="mt-2 h-px w-6 bg-gold/50 shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+                <p className="pt-2 text-muted-foreground">{t("about.op.p2")}</p>
+              </div>
             </motion.div>
 
             <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
+              variants={fadeUpSimple}
+              className="mt-20"
+            >
+              <h3 className="font-display text-3xl md:text-4xl leading-tight text-balance max-w-3xl">
+                {t("about.global.titleA")}{" "}
+                <span className="italic text-gold-soft">{t("about.global.titleB")}</span>
+              </h3>
+              <div className="mt-8 grid md:grid-cols-2 gap-8 text-base leading-relaxed text-foreground/80 max-w-4xl">
+                <p>{t("about.global.p1")}</p>
+                <p>{t("about.global.p2")}</p>
+              </div>
+              <div className="mt-12 grid sm:grid-cols-3 gap-[1px] bg-border/50">
+                {[1, 2, 3].map((n) => (
+                  <div key={n} className="bg-cream p-6 lg:p-8">
+                    <h4 className="font-display text-xl mb-2">{t(`about.global.b${n}.t`)}</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {t(`about.global.b${n}.d`)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* EMPRESAS */}
+        <section id="empresas" className="py-28 lg:py-36 -scroll-mt-4">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+              variants={fadeUpSimple}
+              className="max-w-4xl"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <span className="h-px w-12 bg-gold" />
+                <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
+                  {t("tag.companies")}
+                </span>
+              </div>
+              <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-balance">
+                {t("home.eco.titleA")}{" "}
+                <span className="italic text-gold-soft">{t("home.eco.titleB")}</span>.
+              </h2>
+              <p className="mt-6 max-w-xl text-muted-foreground leading-relaxed">
+                {t("home.eco.desc")}
+              </p>
+            </motion.div>
+
+            {/* 1 / 2 / 4 per row; the last row is centered */}
+            <div className="mt-14 flex flex-wrap justify-center gap-5">
+              {companies.map((c, i) => (
+                <div
+                  key={c.slug}
+                  className="flex w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3.75rem)/4)]"
+                >
+                  <CompanyCard company={c} index={i} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* GESTÃO / HANDSHAKE */}
+        <section className="py-24 sm:py-28 lg:py-40 bg-cream">
+          <div className="max-w-6xl mx-auto px-6 lg:px-12 grid md:grid-cols-12 gap-10 md:gap-16 items-center">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
               variants={fadeUpSimple}
               className="md:col-span-5"
             >
-              <div className="overflow-hidden aspect-[4/5] shadow-elegant">
+              <div className="overflow-hidden aspect-[4/5] max-h-[520px] shadow-elegant">
                 <img
-                  src={officeImg}
-                  alt={t("img.office")}
+                  src={handshakeImg}
+                  alt={t("img.handshake")}
                   className="w-full h-full object-cover transition-transform duration-1000 hover:scale-105"
                   loading="lazy"
                 />
               </div>
             </motion.div>
-          </div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUpSimple}
-            className="mt-20 grid md:grid-cols-12 gap-12 items-start"
-          >
-            <div className="md:col-span-5">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+              variants={fadeUpSimple}
+              className="md:col-span-7"
+            >
               <div className="flex items-center gap-3 mb-6">
                 <span className="h-px w-12 bg-gold" />
                 <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                  {t("tag.opExcellence")}
+                  {t("tag.management")}
                 </span>
               </div>
-              <h3 className="font-display text-3xl md:text-4xl leading-tight text-balance">
-                {t("about.op.title")}
-              </h3>
-            </div>
-            <div className="md:col-span-7 space-y-6 text-base leading-relaxed text-foreground/80">
-              <p>{t("about.op.p1")}</p>
-              <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3 pt-4">
-                {[
-                  t("about.op.l1"),
-                  t("about.op.l2"),
-                  t("about.op.l3"),
-                  t("about.op.l4"),
-                  t("about.op.l5"),
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm">
-                    <span className="mt-2 h-px w-6 bg-gold/50 shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="pt-2 text-muted-foreground">{t("about.op.p2")}</p>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeUpSimple}
-            className="mt-20"
-          >
-            <h3 className="font-display text-3xl md:text-4xl leading-tight text-balance max-w-3xl">
-              {t("about.global.titleA")}{" "}
-              <span className="italic text-gold-soft">{t("about.global.titleB")}</span>
-            </h3>
-            <div className="mt-8 grid md:grid-cols-2 gap-8 text-base leading-relaxed text-foreground/80 max-w-4xl">
-              <p>{t("about.global.p1")}</p>
-              <p>{t("about.global.p2")}</p>
-            </div>
-            <div className="mt-12 grid sm:grid-cols-3 gap-[1px] bg-border/50">
-              {[1, 2, 3].map((n) => (
-                <div key={n} className="bg-cream p-6 lg:p-8">
-                  <h4 className="font-display text-xl mb-2">{t(`about.global.b${n}.t`)}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {t(`about.global.b${n}.d`)}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* EMPRESAS */}
-      <section id="empresas" className="py-28 lg:py-36 -scroll-mt-4">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={fadeUpSimple}
-            className="max-w-4xl"
-          >
-            <div className="flex items-center gap-3 mb-6">
-              <span className="h-px w-12 bg-gold" />
-              <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                {t("tag.companies")}
-              </span>
-            </div>
-            <h2 className="font-display text-4xl md:text-5xl lg:text-6xl text-balance">
-              {t("home.eco.titleA")}{" "}
-              <span className="italic text-gold-soft">{t("home.eco.titleB")}</span>.
-            </h2>
-            <p className="mt-6 max-w-xl text-muted-foreground leading-relaxed">
-              {t("home.eco.desc")}
-            </p>
-          </motion.div>
-
-          {/* 1 / 2 / 4 per row; the last row is centered */}
-          <div className="mt-14 flex flex-wrap justify-center gap-5">
-            {companies.map((c, i) => (
-              <div
-                key={c.slug}
-                className="flex w-full sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3.75rem)/4)]"
-              >
-                <CompanyCard company={c} index={i} />
+              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight text-balance mb-8">
+                {t("home.mgmt.title")}
+              </h2>
+              <div className="space-y-6 text-lg leading-relaxed text-foreground/80">
+                <p>{t("home.mgmt.p1")}</p>
+                <p>{t("home.mgmt.p2")}</p>
+                <p className="text-muted-foreground">{t("home.mgmt.p3")}</p>
               </div>
-            ))}
+            </motion.div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* GESTÃO / HANDSHAKE */}
-      <section className="py-24 sm:py-28 lg:py-40 bg-cream">
-        <div className="max-w-6xl mx-auto px-6 lg:px-12 grid md:grid-cols-12 gap-10 md:gap-16 items-center">
+        {/* CTA */}
+        <section className="py-24 lg:py-32">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
             variants={fadeUpSimple}
-            className="md:col-span-5"
+            className="max-w-4xl mx-auto px-6 lg:px-12 text-center"
           >
-            <div className="overflow-hidden aspect-[4/5] max-h-[520px] shadow-elegant">
-              <img
-                src={handshakeImg}
-                alt={t("img.handshake")}
-                className="w-full h-full object-cover transition-transform duration-1000 hover:scale-105"
-                loading="lazy"
-              />
-            </div>
-          </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-80px" }}
-            variants={fadeUpSimple}
-            className="md:col-span-7"
-          >
-            <div className="flex items-center gap-3 mb-6">
-              <span className="h-px w-12 bg-gold" />
-              <span className="text-xs uppercase tracking-[0.3em] text-muted-foreground">
-                {t("tag.management")}
-              </span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl leading-tight text-balance mb-8">
-              {t("home.mgmt.title")}
+            <h2 className="font-display text-3xl md:text-5xl leading-tight text-balance">
+              {t("home.cta.title.a")}{" "}
+              <span className="italic text-gold-soft">{t("home.cta.title.b")}</span>
             </h2>
-            <div className="space-y-6 text-lg leading-relaxed text-foreground/80">
-              <p>{t("home.mgmt.p1")}</p>
-              <p>{t("home.mgmt.p2")}</p>
-              <p className="text-muted-foreground">{t("home.mgmt.p3")}</p>
-            </div>
+            <p className="mt-6 text-lg text-muted-foreground leading-relaxed text-pretty">
+              {t("home.cta.desc")}
+            </p>
+            <a
+              href="#contato"
+              className="mt-10 inline-flex items-center gap-3 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm uppercase tracking-[0.2em] hover:shadow-gold transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft"
+            >
+              {t("home.cta.btn")} →
+            </a>
           </motion.div>
-        </div>
-      </section>
+        </section>
 
-      {/* CTA */}
-      <section className="py-24 lg:py-32">
-        <motion.div
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-80px" }}
-          variants={fadeUpSimple}
-          className="max-w-4xl mx-auto px-6 lg:px-12 text-center"
-        >
-          <h2 className="font-display text-3xl md:text-5xl leading-tight text-balance">
-            {t("home.cta.title.a")}{" "}
-            <span className="italic text-gold-soft">{t("home.cta.title.b")}</span>
-          </h2>
-          <p className="mt-6 text-lg text-muted-foreground leading-relaxed text-pretty">
-            {t("home.cta.desc")}
-          </p>
-          <a
-            href="#contato"
-            className="mt-10 inline-flex items-center gap-3 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm uppercase tracking-[0.2em] hover:shadow-gold transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft"
-          >
-            {t("home.cta.btn")} →
-          </a>
-        </motion.div>
-      </section>
-
-      {/* CONTATO */}
-      <ContactSection />
+        {/* CONTATO */}
+        <ContactSection />
+      </main>
 
       <SiteFooter />
       <BackToTop />
