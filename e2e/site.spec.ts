@@ -1,0 +1,91 @@
+import { expect, test, type Page } from "@playwright/test";
+
+// Nothing here reaches Google: the form and Analytics requests are intercepted.
+let formPosts: number;
+let gaLoads: number;
+
+test.beforeEach(async ({ page }) => {
+  formPosts = 0;
+  gaLoads = 0;
+  await page.route(/_serverFn/, (route) => {
+    formPosts++;
+    return route.abort();
+  });
+  await page.route(/googletagmanager\.com|google-analytics\.com/, (route) => {
+    gaLoads++;
+    return route.abort();
+  });
+});
+
+async function open(page: Page, path: string) {
+  await page.goto(path);
+  // The banner only shows once React is running on the page.
+  await expect(
+    page.getByRole("button", { name: /^(recusar|rechazar|reject|decline)$/i }),
+  ).toBeVisible();
+}
+
+test("the three languages open with their own text and keep the choice on legal pages", async ({
+  page,
+}) => {
+  for (const [path, lang, title] of [
+    ["/", "pt-BR", "Conexões que"],
+    ["/es", "es-PY", "Conexiones que"],
+    ["/en", "en", "Connections that"],
+  ]) {
+    await open(page, path);
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(title);
+  }
+  await page.goto("/privacidade");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Privacy Policy");
+  await expect(page).toHaveTitle(/^Privacy Policy/);
+});
+
+test("Analytics loads only after the visitor accepts cookies", async ({ page }) => {
+  await open(page, "/");
+  await page.getByRole("button", { name: "Recusar", exact: true }).click();
+  await page.reload();
+  const accept = page.getByRole("button", { name: "Aceitar", exact: true });
+  // Right after a reload the button may not be interactive yet.
+  await expect(async () => {
+    await page.getByRole("button", { name: "Preferências de cookies" }).click();
+    await expect(accept).toBeVisible({ timeout: 1000 });
+  }).toPass();
+  expect(gaLoads).toBe(0);
+  await accept.click();
+  await expect.poll(() => gaLoads).toBeGreaterThan(0);
+});
+
+test("the form points out each error and does not send", async ({ page }) => {
+  await open(page, "/");
+  await page.getByRole("button", { name: /enviar mensagem/i }).click();
+  for (const id of ["nome", "email", "assunto", "msg"])
+    await expect(page.locator(`#${id}-error`)).toBeVisible();
+  expect(formPosts).toBe(0);
+});
+
+test("when sending fails, the visitor sees the error and never a success message", async ({
+  page,
+}) => {
+  await open(page, "/");
+  await page.locator("#nome").fill("Teste automatizado");
+  await page.locator("#email").fill("teste@exemplo.com");
+  await page.locator("#assunto").fill("Teste");
+  await page.locator("#msg").fill("Mensagem de teste automatizado.");
+  await page.getByRole("button", { name: /enviar mensagem/i }).click();
+  await expect(page.getByRole("alert")).toContainText("contato@psbusiness.com.br");
+  await expect(page.getByText("Recebemos sua mensagem")).toHaveCount(0);
+  expect(formPosts).toBe(1);
+});
+
+test("no page scrolls sideways and unknown addresses return 404", async ({ page }) => {
+  for (const path of ["/", "/es", "/en", "/privacidade", "/termos", "/aviso-legal"]) {
+    await page.goto(path);
+    const extra = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(extra, path).toBeLessThanOrEqual(0);
+  }
+  expect((await page.goto("/nao-existe"))?.status()).toBe(404);
+});

@@ -7,9 +7,12 @@
 // The "vercel" preset below only applies to builds outside Lovable (for example
 // a local `vite build` or a Vercel deployment).
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { staticSecurityHeaders } from "./src/lib/security-headers";
 
-export default defineConfig({
-  nitro: {
-    preset: "vercel",
-  },
-});
+const nitro = {
+  preset: "vercel",
+  // Static files are served without going through src/start.ts.
+  routeRules: { "/**": { headers: staticSecurityHeaders } },
+};
+
+export default defineConfig({ nitro });

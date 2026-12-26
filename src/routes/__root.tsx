@@ -12,6 +12,8 @@ import { Analytics } from "@/components/Analytics";
 import { companies } from "@/data/companies";
 
 import appCss from "../styles.css?url";
+import displayFont from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
+import textFont from "@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url";
 
 function NotFoundComponent() {
   const { t, lang } = useT();
@@ -71,7 +73,7 @@ export const Route = createRootRoute({
           "@type": "Organization",
           name: "PS Business Group",
           url: "https://psbusiness.com.br",
-          logo: "https://storage.googleapis.com/gpt-engineer-file-uploads/Vp46e3IjKETKAi2tCDp1ZEMcc382/social-images/social-1776567463821-Oficial_-_PS_Business_Group_-_Horizontal.webp",
+          logo: "https://psbusiness.com.br/og-image.jpg",
           description:
             "Grupo empresarial binacional (Brasil e Paraguai) reunindo empresas de excelência em logística, agronegócio, educação, esporte, capital, real estate, viagens, jurídico e mais.",
           email: "contato@psbusiness.com.br",
@@ -103,12 +105,14 @@ export const Route = createRootRoute({
     links: [
       { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "apple-touch-icon", href: "/favicon.png" },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap",
+        rel: "preload",
+        as: "font",
+        type: "font/woff2",
+        href: displayFont,
+        crossOrigin: "anonymous",
       },
+      { rel: "preload", as: "font", type: "font/woff2", href: textFont, crossOrigin: "anonymous" },
       { rel: "stylesheet", href: appCss },
     ],
   }),

@@ -1,8 +1,7 @@
 import { SITE_URL, homePath, htmlLang, translate, type Lang } from "@/i18n";
 import skylineBg from "@/assets/ps-skyline.webp";
 
-const OG_IMAGE =
-  "https://storage.googleapis.com/gpt-engineer-file-uploads/Vp46e3IjKETKAi2tCDp1ZEMcc382/social-images/social-1776567463821-Oficial_-_PS_Business_Group_-_Horizontal.webp";
+const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
 const ogLocale: Record<Lang, string> = { pt: "pt_BR", es: "es_PY", en: "en_US" };
 

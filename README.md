@@ -10,11 +10,11 @@ Site institucional do **PS Business Group**, grupo empresarial binacional (Brasi
 | Camada | Tecnologia |
 |---|---|
 | Framework | TanStack Start + TanStack Router (React 19) |
-| Estilo | Tailwind CSS 4 + shadcn/ui |
+| Estilo | Tailwind CSS 4 |
 | Animação | framer-motion |
 | Validação | Zod |
 | Build | Vite 7 (configuração `@lovable.dev/vite-tanstack-config`); publicação no Lovable em Cloudflare Workers |
-| Medição | Google Analytics 4 com Consent Mode v2 |
+| Medição | Google Analytics 4, carregado só após o aceite de cookies |
 | Contato | Google Forms, enviado pelo servidor do site (`src/lib/contact.ts`) |
 
 ## Como rodar localmente
@@ -26,6 +26,8 @@ bun install
 bun run dev      # servidor de desenvolvimento
 bun run build    # build de produção
 bun run lint     # ESLint
+bun run test     # testes unitários
+bun run test:e2e # testes de ponta a ponta (antes: npx playwright install chromium)
 bun run format   # Prettier
 ```
 
@@ -37,27 +39,39 @@ Imagens ficam em WebP em `src/assets/`. Para um logo novo de empresa, use um qua
 
 ```
 src/
-  routes/        páginas: home em PT (index.tsx), ES (es.tsx) e EN (en.tsx); privacidade, termos e aviso-legal
-  components/    HomePage (conteúdo da home), cabeçalho, rodapé, cartão de empresa, banner de cookies
-  lib/           contact.ts (envio do formulário) e homeHead.ts (título, descrição e hreflang por idioma)
-  data/          companies.ts — as 10 empresas do grupo (nome, setor, descrição, site, logo)
-  i18n/          traduções PT / ES / EN (index.tsx = PT e ES, en.ts = EN)
-  assets/        logos das empresas e imagens do site
-public/          favicon, robots.txt, sitemap.xml, llms.txt
-docs/            diagnóstico e anotações do projeto
-roadmap.md       validações já feitas e limitações conhecidas
-AGENTS.md        orientações de arquitetura lidas pelo agente do Lovable
+  routes/           páginas: home em PT (index.tsx), ES (es.tsx) e EN (en.tsx); privacidade, termos e aviso-legal
+  components/       HomePage (monta a home), cabeçalho, rodapé, cartão de empresa, banner de cookies, tela de erro
+  components/home/  uma seção da home por arquivo (Hero, Principles, About, Companies, Management, CallToAction, Contact)
+  lib/              contact.ts (formulário), rate-limit.ts, analytics.ts, cookie-consent.ts, security-headers.ts e
+                    homeHead.ts (título, descrição e hreflang por idioma)
+  data/             companies.ts — as 10 empresas do grupo (nome, setor, descrição, site, logo)
+  i18n/             pt.ts, es.ts e en.ts (textos), config.ts (endereços e tradução), legal-en.tsx (textos legais em EN)
+  assets/           logos das empresas e imagens do site
+  start.ts          cabeçalhos de segurança e proteção do formulário
+e2e/                testes de ponta a ponta (Playwright)
+public/             favicon, og-image.jpg (compartilhamento), robots.txt, sitemap.xml, llms.txt
+docs/               diagnóstico e anotações do projeto
+roadmap.md          validações antigas
+AGENTS.md           orientações de arquitetura lidas pelo agente do Lovable
 ```
 
 ## Tarefas comuns
 
-**Adicionar ou editar uma empresa** — edite `src/data/companies.ts`. Cada empresa tem textos em PT, ES e EN e um logo em `src/assets/logos/`.
+**Adicionar ou editar uma empresa** — edite `src/data/companies.ts`. Cada empresa tem textos em PT, ES e EN e um logo em `src/assets/logos/`. Sem o campo `url`, o cartão mostra "Site em breve" e não vira link.
 
-**Editar textos do site** — os textos ficam nos dicionários em `src/i18n/` (PT e ES em `index.tsx`, EN em `en.ts`). Toda chave nova precisa existir nos três idiomas. A home tem um endereço por idioma: `/` (PT), `/es` e `/en`; título e descrição de cada uma são as chaves `meta.title` e `meta.description`. As páginas legais usam o último idioma escolhido.
+**Editar textos do site** — os textos ficam em `src/i18n/` (`pt.ts`, `es.ts` e `en.ts`). Toda chave nova precisa existir nos três idiomas. A home tem um endereço por idioma: `/` (PT), `/es` e `/en`; título e descrição de cada uma são as chaves `meta.title` e `meta.description`. As páginas legais usam o último idioma escolhido.
 
 **Formulário de contato** — o envio está em `src/lib/contact.ts` (`GFORM_ACTION` e `GFORM_ENTRY`), para o formulário do Google "Contato" (campos Nome, E-mail e Mensagem). O envio é feito pelo servidor do site, que lê a resposta do Google: o visitante só vê "Mensagem enviada" quando o Google registrou a resposta; se não, vê o erro com o e-mail de contato. Para receber aviso por e-mail a cada mensagem, ative no Google Forms: Respostas → ⋮ → "Receber notificações por e-mail".
 
-**Analytics e cookies** — `src/components/Analytics.tsx` (GA4, Consent Mode v2, consentimento negado por padrão) e `src/components/CookieBanner.tsx`.
+O servidor aceita até 5 envios por visitante a cada 10 minutos (`src/lib/rate-limit.ts`). O contador fica na memória de cada instância: barra repetição simples, não um ataque distribuído.
+
+**Analytics e cookies** — `src/lib/analytics.ts` (GA4), `src/lib/cookie-consent.ts` (escolha do visitante) e `src/components/CookieBanner.tsx`. O Google Analytics só é carregado depois que o visitante aceita os cookies.
+
+**Fontes** — Fraunces e Inter são servidas pelo próprio site (`src/fonts.css`), sem chamadas ao Google Fonts.
+
+**Segurança** — `src/start.ts` aplica os cabeçalhos e a CSP (um nonce por página libera só os scripts do próprio servidor) e recusa envios do formulário vindos de outros sites. `vite.config.ts` repete os cabeçalhos fixos nos arquivos estáticos. Um script externo novo só funciona se a origem dele entrar na CSP em `src/lib/security-headers.ts`.
+
+**Testes** — `bun run test` (formulário, limite de envios, Analytics, traduções e empresas). `bun run test:e2e` testa no navegador os idiomas, os cookies e o formulário, no computador e no celular, sem enviar nada ao Google. A CI roda tudo em cada pull request.
 
 ## Fluxo de trabalho: Lovable → GitHub → Vercel
 
@@ -77,5 +91,5 @@ Cuidados:
 
 ## Documentação
 
-- [`docs/DIAGNOSTICO.md`](docs/DIAGNOSTICO.md) — diagnóstico geral do projeto (novembro/2026) e lista de melhorias por prioridade.
+- [`docs/DIAGNOSTICO.md`](docs/DIAGNOSTICO.md) — diagnóstico de novembro/2026, com a situação de cada ponto em dezembro/2026.
 - [`roadmap.md`](roadmap.md) — validações já realizadas.
