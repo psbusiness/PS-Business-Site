@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { denyAnalyticsConsent, grantAnalyticsConsent } from "./Analytics";
+import { denyAnalyticsConsent, grantAnalyticsConsent } from "./analytics";
 
 const added: { id: string }[] = [];
 

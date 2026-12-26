@@ -38,3 +38,7 @@ dist-ssr
 
 # Saída de build (Vercel/Nitro)
 .vercel
+
+# Playwright
+playwright-report/
+test-results/

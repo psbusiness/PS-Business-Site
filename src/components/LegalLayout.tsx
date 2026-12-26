@@ -1,4 +1,4 @@
-import { type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -17,6 +17,12 @@ export function LegalLayout({
   children: ReactNode;
 }) {
   const { t, lang } = useT();
+
+  // The server only knows the Portuguese title; follow the language being shown.
+  useEffect(() => {
+    document.title = `${title} — PS Business Group`;
+  }, [title]);
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />

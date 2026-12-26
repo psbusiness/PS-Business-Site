@@ -20,6 +20,8 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: bun audit --prod --audit-level=high
       - run: npx tsc --noEmit
-      - run: npx eslint src --max-warnings=20
+      - run: npx eslint . --max-warnings=0
       - run: bun run test
       - run: bun run build
+      - run: npx playwright install --with-deps chromium
+      - run: bun run test:e2e

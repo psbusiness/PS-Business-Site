@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Instagram, Linkedin } from "lucide-react";
 import logo from "@/assets/ps-logo-official.webp";
 import { homePath, useT } from "@/i18n";
-import { openCookiePreferences } from "@/components/CookieBanner";
+import { openCookiePreferences } from "@/lib/cookie-consent";
 
 export function SiteFooter() {
   const { t, lang } = useT();
