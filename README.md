@@ -63,6 +63,8 @@ O servidor aceita até 5 envios por visitante a cada 10 minutos (`src/lib/rate-l
 
 **Fontes** — Fraunces e Inter são servidas pelo próprio site (`src/fonts.css`), sem chamadas ao Google Fonts.
 
+**Segurança** — `src/start.ts` aplica os cabeçalhos e a CSP (um nonce por página libera só os scripts do próprio servidor) e recusa envios do formulário vindos de outros sites. `vite.config.ts` repete os cabeçalhos fixos nos arquivos estáticos. Um script externo novo só funciona se a origem dele entrar na CSP em `src/lib/security-headers.ts`.
+
 **Testes** — `bun run test` (formulário, limite de envios, Analytics, traduções e empresas). A CI roda TypeScript, lint, testes e build em cada pull request.
 
 ## Fluxo de trabalho: Lovable → GitHub → Vercel

@@ -1,4 +1,5 @@
 import { createRouter, useRouter, type ErrorComponentProps } from "@tanstack/react-router";
+import { getGlobalStartContext } from "@tanstack/react-start";
 import { homePath, langFromPath } from "@/i18n";
 import { routeTree } from "./routeTree.gen";
 
@@ -80,6 +81,8 @@ function DefaultErrorComponent({ error, reset }: ErrorComponentProps) {
 export const getRouter = () => {
   const router = createRouter({
     routeTree,
+    // Marks the server's own inline scripts as allowed by the CSP (see src/start.ts).
+    ssr: { nonce: getGlobalStartContext()?.nonce },
     context: {},
     scrollRestoration: true,
     defaultPreloadStaleTime: 0,

@@ -1,38 +1,34 @@
-import { createStart, createMiddleware } from "@tanstack/react-start";
-import { setResponseHeaders } from "@tanstack/react-start/server";
+import { createCsrfMiddleware, createMiddleware, createStart } from "@tanstack/react-start";
+import { contentSecurityPolicy, staticSecurityHeaders } from "@/lib/security-headers";
 
-// Security headers applied to every server response (SSR pages, server fns, server routes).
+// Security headers on every server response: pages, redirects, 404 and the contact form.
 const securityHeaders = createMiddleware().server(async ({ next }) => {
-  try {
-    setResponseHeaders(
-      new Headers({
-        "strict-transport-security": "max-age=63072000; includeSubDomains; preload",
-        "x-content-type-options": "nosniff",
-        "x-frame-options": "SAMEORIGIN",
-        "referrer-policy": "strict-origin-when-cross-origin",
-        "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
-        "x-xss-protection": "0",
-        "content-security-policy": [
-          "default-src 'self'",
-          "base-uri 'self'",
-          "object-src 'none'",
-          "frame-ancestors 'self'",
-          "form-action 'self'",
-          "img-src 'self' data: blob: https:",
-          "font-src 'self' data:",
-          "style-src 'self' 'unsafe-inline'",
-          "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com",
-          "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
-          "upgrade-insecure-requests",
-        ].join("; "),
-      }),
-    );
-  } catch {
-    // setResponseHeaders requires an active request context — ignore otherwise.
-  }
-  return next();
+  const nonce = import.meta.env.DEV ? undefined : crypto.randomUUID().replaceAll("-", "");
+  const result = await next({ context: { nonce } });
+
+  // Redirect responses can have read-only headers, so work on a copy.
+  const { response } = result;
+  const headers = new Headers(response.headers);
+  for (const [name, value] of Object.entries(staticSecurityHeaders)) headers.set(name, value);
+  headers.set("content-security-policy", contentSecurityPolicy(nonce));
+  return {
+    ...result,
+    response: new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    }),
+  };
+});
+
+// The contact form only accepts requests sent from this site. Older browsers send only
+// `Origin`; compare hosts, because behind the proxy the protocol the server sees can differ.
+const csrf = createCsrfMiddleware({
+  filter: (ctx) => ctx.handlerType === "serverFn",
+  origin: (origin, ctx) =>
+    URL.canParse(origin) && new URL(origin).host === ctx.request.headers.get("host"),
 });
 
 export const startInstance = createStart(() => ({
-  requestMiddleware: [securityHeaders],
+  requestMiddleware: [securityHeaders, csrf],
 }));

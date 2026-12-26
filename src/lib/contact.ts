@@ -3,6 +3,9 @@ import { getRequestIP } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { createRateLimiter } from "@/lib/rate-limit";
 
+// Zod's faster mode needs eval, which the site's CSP blocks.
+z.config({ jitless: true });
+
 /**
  * Contact form → Google Forms ("Contato": Nome, E-mail, Mensagem).
  *
@@ -41,7 +44,10 @@ export const submitContact = createServerFn({ method: "POST" })
     if (data.website) return { ok: true };
 
     const ip = getRequestIP({ xForwardedFor: true });
-    if (ip && !allowSubmission(ip)) return { ok: false, reason: "limited" };
+    if (ip && !allowSubmission(ip)) {
+      console.warn("contact: submission limit reached");
+      return { ok: false, reason: "limited" };
+    }
 
     const composedMessage = [
       `Assunto: ${data.assunto}`,
@@ -66,8 +72,12 @@ export const submitContact = createServerFn({ method: "POST" })
       });
       // Google answers 200 when the response is recorded; 4xx when the form
       // is closed, requires sign-in, or a field id is wrong.
-      return res.ok ? { ok: true } : { ok: false, reason: "rejected" };
+      if (res.ok) return { ok: true };
+      // Status only: the visitor's data must never reach the logs.
+      console.error(`contact: Google Forms answered ${res.status}`);
+      return { ok: false, reason: "rejected" };
     } catch {
+      console.error("contact: Google Forms unreachable");
       return { ok: false, reason: "unreachable" };
     }
   });

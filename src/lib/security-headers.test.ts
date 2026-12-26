@@ -1,0 +1,17 @@
+import { expect, it } from "vitest";
+import { contentSecurityPolicy } from "./security-headers";
+
+const scriptSrc = (csp: string) => csp.split("; ").find((d) => d.startsWith("script-src"));
+
+it("only allows the server's own inline scripts in production", () => {
+  const rule = scriptSrc(contentSecurityPolicy("abc123"));
+  expect(rule).toContain("'nonce-abc123'");
+  expect(rule).not.toContain("unsafe");
+});
+
+it("never allows eval nor framing by other sites", () => {
+  for (const csp of [contentSecurityPolicy(), contentSecurityPolicy("abc123")]) {
+    expect(csp).not.toContain("unsafe-eval");
+    expect(csp).toContain("frame-ancestors 'self'");
+  }
+});
