@@ -11,75 +11,71 @@ declare global {
   }
 }
 
-function initGtag() {
-  if (typeof window === "undefined") return;
+function hasConsent() {
+  try {
+    return localStorage.getItem(CONSENT_KEY) === "accepted";
+  } catch {
+    return false;
+  }
+}
+
+/** Loads Google Analytics. Only called once the visitor has accepted cookies. */
+function loadGtag() {
   if (document.getElementById("ga4-loader")) return;
 
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function gtag(...args: unknown[]) {
-    window.dataLayer.push(args);
+  window.gtag = function gtag() {
+    // Google only reads commands pushed as an `arguments` object; a plain
+    // array is silently ignored and no event is ever sent.
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer.push(arguments);
   };
 
-  // Consent Mode v2 — defaults
   window.gtag("consent", "default", {
     ad_storage: "denied",
     ad_user_data: "denied",
     ad_personalization: "denied",
-    analytics_storage: "denied",
+    analytics_storage: "granted",
     functionality_storage: "granted",
     security_storage: "granted",
-    wait_for_update: 500,
   });
+  window.gtag("js", new Date());
+  window.gtag("config", GA_ID, { send_page_view: false });
 
   const s = document.createElement("script");
   s.id = "ga4-loader";
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
   document.head.appendChild(s);
+}
 
-  window.gtag("js", new Date());
-  window.gtag("config", GA_ID, { anonymize_ip: true, send_page_view: false });
-
-  // Apply saved consent if present
-  try {
-    const saved = localStorage.getItem(CONSENT_KEY);
-    if (saved === "accepted") {
-      window.gtag("consent", "update", {
-        analytics_storage: "granted",
-      });
-    }
-  } catch {
-    // ignore
-  }
+function trackPageView() {
+  window.gtag?.("event", "page_view", {
+    page_path: window.location.pathname + window.location.search,
+    page_location: window.location.href,
+    page_title: document.title,
+  });
 }
 
 export function Analytics() {
-  const { pathname, search } = useLocation();
+  const { pathname, searchStr } = useLocation();
 
   useEffect(() => {
-    initGtag();
-  }, []);
-
-  useEffect(() => {
-    if (typeof window === "undefined" || !window.gtag) return;
-    window.gtag("event", "page_view", {
-      page_path:
-        pathname +
-        (search ? `?${new URLSearchParams(search as Record<string, string>).toString()}` : ""),
-      page_location: window.location.href,
-      page_title: document.title,
-    });
-  }, [pathname, search]);
+    if (!hasConsent()) return;
+    loadGtag();
+    trackPageView();
+  }, [pathname, searchStr]);
 
   return null;
 }
 
 export function grantAnalyticsConsent() {
-  if (typeof window === "undefined" || !window.gtag) return;
+  const alreadyLoaded = !!document.getElementById("ga4-loader");
+  loadGtag();
   window.gtag("consent", "update", { analytics_storage: "granted" });
+  if (!alreadyLoaded) trackPageView();
 }
 
 export function denyAnalyticsConsent() {
-  if (typeof window === "undefined" || !window.gtag) return;
-  window.gtag("consent", "update", { analytics_storage: "denied" });
+  window.gtag?.("consent", "update", { analytics_storage: "denied" });
 }

@@ -98,6 +98,7 @@ export const en: Record<string, string> = {
   "companies.desc":
     "We connect opportunities, develop businesses and strengthen companies across different sectors and markets — all guided by the same principles of transparency, security, performance and strategic expansion.",
   "companies.visit": "Visit website",
+  "companies.soon": "Website coming soon",
   "companies.initials": "Initials",
   "contact.titleA": "Connections that",
   "contact.titleB": "drive the future",
@@ -122,6 +123,8 @@ export const en: Record<string, string> = {
   "contact.privacy.link": "Privacy Policy",
   "footer.cookies": "Cookie preferences",
   "common.newTab": "(opens in a new tab)",
+  "contact.err.limit":
+    "You have already sent several messages. Wait a few minutes or write to contato@psbusiness.com.br.",
   "contact.err.send":
     "Your message could not be sent right now. Please try again or email contato@psbusiness.com.br.",
   "contact.err.generic": "Invalid field.",

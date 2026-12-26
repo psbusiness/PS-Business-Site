@@ -19,6 +19,7 @@ const pt: Dict = {
   "nav.main": "Principal",
   "nav.mobile": "Principal (mobile)",
   "companies.visit": "Visitar",
+  "companies.soon": "Site em breve",
   "companies.initials": "Iniciais",
   "notFound.title": "Página não encontrada",
   "notFound.description": "O conteúdo que você procura não existe ou foi movido.",
@@ -137,6 +138,8 @@ const pt: Dict = {
   "contact.privacy.link": "Política de Privacidade",
   "footer.cookies": "Preferências de cookies",
   "common.newTab": "(abre em nova aba)",
+  "contact.err.limit":
+    "Você já enviou várias mensagens. Aguarde alguns minutos ou escreva para contato@psbusiness.com.br.",
   "contact.err.send":
     "Não foi possível enviar agora. Tente novamente ou escreva para contato@psbusiness.com.br.",
   "contact.err.generic": "Campo inválido.",
@@ -184,6 +187,7 @@ const es: Dict = {
   "nav.main": "Principal",
   "nav.mobile": "Principal (móvil)",
   "companies.visit": "Visitar sitio",
+  "companies.soon": "Sitio próximamente",
   "companies.initials": "Iniciales",
   "notFound.title": "Página no encontrada",
   "notFound.description": "El contenido que buscás no existe o fue movido.",
@@ -297,6 +301,8 @@ const es: Dict = {
   "contact.privacy.link": "Política de Privacidad",
   "footer.cookies": "Preferencias de cookies",
   "common.newTab": "(se abre en una pestaña nueva)",
+  "contact.err.limit":
+    "Ya envió varios mensajes. Espere unos minutos o escriba a contato@psbusiness.com.br.",
   "contact.err.send":
     "No se pudo enviar ahora. Intente de nuevo o escriba a contato@psbusiness.com.br.",
   "contact.err.generic": "Campo inválido.",

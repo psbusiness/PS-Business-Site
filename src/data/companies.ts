@@ -18,7 +18,8 @@ export type Company = {
   description: string;
   descriptionEs: string;
   descriptionEn: string;
-  url: string;
+  /** Leave out while the company has no working site: the card shows "site em breve" and does not link. */
+  url?: string;
   logo?: string;
   logoBg?: "light" | "dark";
   established?: string;
@@ -37,7 +38,6 @@ export const companies: Company[] = [
       "Soluções logísticas integradas com foco em agilidade, rastreabilidade e excelência operacional em escala nacional.",
     descriptionEs:
       "Soluciones logísticas integradas con foco en agilidad, trazabilidad y excelencia operativa a escala nacional.",
-    url: "https://www.liorelogistica.com.br",
     logo: lioreLogo,
     logoBg: "light",
   },
@@ -53,7 +53,6 @@ export const companies: Company[] = [
       "Produção agrícola de alto desempenho, unindo tradição rural a tecnologia e práticas sustentáveis no campo.",
     descriptionEs:
       "Producción agrícola de alto desempeño, uniendo tradición rural con tecnología y prácticas sostenibles en el campo.",
-    url: "https://www.agricolasantocristo.com.br",
     logo: santoCristoLogo,
     logoBg: "light",
   },
@@ -69,7 +68,6 @@ export const companies: Company[] = [
       "Educação transformadora que prepara líderes globais por meio de currículo internacional e formação humana integral.",
     descriptionEs:
       "Educación transformadora que prepara líderes globales mediante currículo internacional y formación humana integral.",
-    url: "https://www.novusmundi.com.br/",
     logo: novusLogo,
     logoBg: "light",
   },
@@ -85,7 +83,6 @@ export const companies: Company[] = [
       "Gestão e desenvolvimento de atletas de alto rendimento, conectando talento, ciência e mercado esportivo.",
     descriptionEs:
       "Gestión y desarrollo de atletas de alto rendimiento, conectando talento, ciencia y mercado deportivo.",
-    url: "https://www.legionis.com.br/",
     logo: legionisLogo,
     logoBg: "light",
   },
@@ -101,7 +98,6 @@ export const companies: Company[] = [
       "Alocação patrimonial sofisticada e investimentos de longo prazo guiados por disciplina, análise e visão estratégica.",
     descriptionEs:
       "Asignación patrimonial sofisticada e inversiones de largo plazo guiadas por disciplina, análisis y visión estratégica.",
-    url: "https://www.stellaaureacapital.com.br",
     logo: stellaLogo,
     logoBg: "light",
   },
@@ -117,7 +113,6 @@ export const companies: Company[] = [
       "Empreendimentos imobiliários com curadoria arquitetônica e localização estratégica para investidores e moradores exigentes.",
     descriptionEs:
       "Emprendimientos inmobiliarios con curaduría arquitectónica y ubicación estratégica para inversores y residentes exigentes.",
-    url: "https://www.horinrealestate.com.br",
     logo: horinLogo,
     logoBg: "dark",
   },
@@ -133,7 +128,6 @@ export const companies: Company[] = [
       "Viagens sob medida e experiências autorais ao redor do mundo para clientes que buscam o extraordinário.",
     descriptionEs:
       "Viajes a medida y experiencias de autor alrededor del mundo para clientes que buscan lo extraordinario.",
-    url: "https://www.vinceretravel.com.br",
     logo: vincereLogo,
     logoBg: "dark",
   },
@@ -165,7 +159,6 @@ export const companies: Company[] = [
       "Cuidado premium para veículos de alto padrão, unindo expertise técnica, estética e performance.",
     descriptionEs:
       "Cuidado premium para vehículos de alta gama, uniendo experiencia técnica, estética y rendimiento.",
-    url: "https://www.pro96automotive.com.br/",
     logo: pro96Logo,
     logoBg: "dark",
   },
@@ -181,7 +174,6 @@ export const companies: Company[] = [
       "Marca autoral com identidade forte, unindo design, atitude e presença em produtos que traduzem performance e estilo.",
     descriptionEs:
       "Marca de autor con identidad fuerte, uniendo diseño, actitud y presencia en productos que traducen rendimiento y estilo.",
-    url: "https://www.whitetigeroficial.com.br/",
     logo: whiteTigerLogo,
     logoBg: "dark",
   },
