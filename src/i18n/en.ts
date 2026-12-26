@@ -98,6 +98,7 @@ export const en: Record<string, string> = {
   "companies.desc":
     "We connect opportunities, develop businesses and strengthen companies across different sectors and markets — all guided by the same principles of transparency, security, performance and strategic expansion.",
   "companies.visit": "Visit website",
+  "companies.soon": "Website coming soon",
   "companies.initials": "Initials",
   "contact.titleA": "Connections that",
   "contact.titleB": "drive the future",

@@ -22,7 +22,7 @@ describe("companies", () => {
   it("lists 10 companies with https links and text in the three languages", () => {
     expect(companies).toHaveLength(10);
     for (const c of companies) {
-      expect(c.url, c.name).toMatch(/^https:\/\//);
+      if (c.url) expect(c.url, c.name).toMatch(/^https:\/\//);
       for (const text of [c.description, c.descriptionEs, c.descriptionEn, c.logo])
         expect(text, c.name).toBeTruthy();
     }
