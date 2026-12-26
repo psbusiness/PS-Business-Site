@@ -12,4 +12,5 @@ jobs:
       - run: bun install --frozen-lockfile
       - run: npx tsc --noEmit
       - run: npx eslint src --max-warnings=20
+      - run: bun run test
       - run: bun run build

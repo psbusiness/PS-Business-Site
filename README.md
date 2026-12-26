@@ -57,7 +57,13 @@ AGENTS.md        orientações de arquitetura lidas pelo agente do Lovable
 
 **Formulário de contato** — o envio está em `src/lib/contact.ts` (`GFORM_ACTION` e `GFORM_ENTRY`), para o formulário do Google "Contato" (campos Nome, E-mail e Mensagem). O envio é feito pelo servidor do site, que lê a resposta do Google: o visitante só vê "Mensagem enviada" quando o Google registrou a resposta; se não, vê o erro com o e-mail de contato. Para receber aviso por e-mail a cada mensagem, ative no Google Forms: Respostas → ⋮ → "Receber notificações por e-mail".
 
-**Analytics e cookies** — `src/components/Analytics.tsx` (GA4, Consent Mode v2, consentimento negado por padrão) e `src/components/CookieBanner.tsx`.
+O servidor aceita até 5 envios por visitante a cada 10 minutos (`src/lib/rate-limit.ts`). O contador fica na memória de cada instância: barra repetição simples, não um ataque distribuído.
+
+**Analytics e cookies** — `src/components/Analytics.tsx` (GA4) e `src/components/CookieBanner.tsx`. O Google Analytics só é carregado depois que o visitante aceita os cookies.
+
+**Fontes** — Fraunces e Inter são servidas pelo próprio site (`src/fonts.css`), sem chamadas ao Google Fonts.
+
+**Testes** — `bun run test` (formulário, limite de envios, Analytics, traduções e empresas). A CI roda TypeScript, lint, testes e build em cada pull request.
 
 ## Fluxo de trabalho: Lovable → GitHub → Vercel
 
