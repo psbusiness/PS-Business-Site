@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import type { Company } from "@/data/companies";
 import { useT } from "@/i18n";
 
@@ -22,7 +22,7 @@ export function CompanyCard({ company, index }: { company: Company; index: numbe
         ? company.descriptionEs
         : company.description;
   return (
-    <motion.a
+    <m.a
       href={company.url}
       target="_blank"
       rel="noopener noreferrer"
@@ -87,6 +87,6 @@ export function CompanyCard({ company, index }: { company: Company; index: numbe
 
       {/* Bottom accent line */}
       <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-gold-soft to-transparent scale-x-0 group-hover:scale-x-100 origin-center transition-transform duration-700" />
-    </motion.a>
+    </m.a>
   );
 }

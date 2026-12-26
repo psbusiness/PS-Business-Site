@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { LazyMotion, MotionConfig, domAnimation } from "framer-motion";
+import * as m from "framer-motion/m";
 import type { z } from "zod";
 import { contactSchema, submitContact } from "@/lib/contact";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -32,7 +33,18 @@ type FieldErrors = Partial<Record<keyof z.infer<typeof contactSchema>, string>>;
 
 const CONTACT_EMAIL = "contato@psbusiness.com.br";
 
+/** Only the animation features the page uses; honours the "reduce motion" system setting. */
 export function HomePage() {
+  return (
+    <LazyMotion features={domAnimation} strict>
+      <MotionConfig reducedMotion="user">
+        <HomeContent />
+      </MotionConfig>
+    </LazyMotion>
+  );
+}
+
+function HomeContent() {
   const { t } = useT();
 
   // Scroll to hash on load / hash change (for /#sobre etc.)
@@ -72,7 +84,7 @@ export function HomePage() {
 
           <div className="relative w-full max-w-7xl mx-auto px-6 lg:px-12 pt-36 pb-24 sm:pt-44 sm:pb-32 lg:pt-40 lg:pb-40">
             <div className="max-w-3xl">
-              <motion.div
+              <m.div
                 initial="hidden"
                 animate="visible"
                 custom={0}
@@ -83,9 +95,9 @@ export function HomePage() {
                 <span className="text-xs uppercase tracking-[0.3em] text-gold-soft">
                   {t("tag.group")}
                 </span>
-              </motion.div>
+              </m.div>
 
-              <motion.h1
+              <m.h1
                 initial={{ opacity: 1, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] as const }}
@@ -94,18 +106,18 @@ export function HomePage() {
                 {t("home.hero.title.a")}{" "}
                 <span className="italic text-gold-soft">{t("home.hero.title.b")}</span>{" "}
                 {t("home.hero.title.c")}
-              </motion.h1>
+              </m.h1>
 
-              <motion.p
+              <m.p
                 initial={{ opacity: 1, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] as const }}
                 className="mt-10 max-w-xl text-lg sm:text-xl text-white/75 leading-relaxed text-pretty"
               >
                 {t("home.hero.subtitle")}
-              </motion.p>
+              </m.p>
 
-              <motion.div
+              <m.div
                 initial="hidden"
                 animate="visible"
                 custom={3}
@@ -127,7 +139,7 @@ export function HomePage() {
                 >
                   {t("home.hero.ctaAbout")}
                 </a>
-              </motion.div>
+              </m.div>
             </div>
           </div>
         </section>
@@ -135,7 +147,7 @@ export function HomePage() {
         {/* PRINCÍPIOS */}
         <section className="py-28 lg:py-36">
           <div className="max-w-6xl mx-auto px-6 lg:px-12">
-            <motion.div
+            <m.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
@@ -151,7 +163,7 @@ export function HomePage() {
               <h2 className="font-display text-2xl md:text-3xl lg:text-4xl leading-snug text-balance max-w-4xl text-foreground/90 font-normal">
                 {t("home.principles.lead")}
               </h2>
-            </motion.div>
+            </m.div>
 
             <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-border/50">
               {[
@@ -160,7 +172,7 @@ export function HomePage() {
                 { n: "03", t: t("home.p3.t"), d: t("home.p3.d") },
                 { n: "04", t: t("home.p4.t"), d: t("home.p4.d") },
               ].map((p, i) => (
-                <motion.div
+                <m.div
                   key={p.n}
                   initial="hidden"
                   whileInView="visible"
@@ -174,7 +186,7 @@ export function HomePage() {
                   </div>
                   <h3 className="font-display text-2xl mb-3">{p.t}</h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">{p.d}</p>
-                </motion.div>
+                </m.div>
               ))}
             </div>
           </div>
@@ -183,7 +195,7 @@ export function HomePage() {
         {/* SOBRE */}
         <section id="sobre" className="bg-cream py-28 lg:py-36 -scroll-mt-4">
           <div className="max-w-6xl mx-auto px-6 lg:px-12">
-            <motion.div
+            <m.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
@@ -199,10 +211,10 @@ export function HomePage() {
                 {t("about.hero.title.a")}{" "}
                 <span className="italic text-gold-soft">{t("about.hero.title.b")}</span>.
               </h2>
-            </motion.div>
+            </m.div>
 
             <div className="mt-14 grid md:grid-cols-12 gap-12 items-start">
-              <motion.div
+              <m.div
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
@@ -213,9 +225,9 @@ export function HomePage() {
                 <p>{t("about.p2")}</p>
                 <p>{t("about.p3")}</p>
                 <p className="text-gold-soft/80 italic font-display text-xl">{t("about.p4")}</p>
-              </motion.div>
+              </m.div>
 
-              <motion.div
+              <m.div
                 initial="hidden"
                 whileInView="visible"
                 viewport={{ once: true }}
@@ -225,15 +237,17 @@ export function HomePage() {
                 <div className="overflow-hidden aspect-[4/5] shadow-elegant">
                   <img
                     src={officeImg}
+                    width={1024}
+                    height={1024}
                     alt={t("img.office")}
                     className="w-full h-full object-cover transition-transform duration-1000 hover:scale-105"
                     loading="lazy"
                   />
                 </div>
-              </motion.div>
+              </m.div>
             </div>
 
-            <motion.div
+            <m.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -269,9 +283,9 @@ export function HomePage() {
                 </ul>
                 <p className="pt-2 text-muted-foreground">{t("about.op.p2")}</p>
               </div>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
@@ -296,14 +310,14 @@ export function HomePage() {
                   </div>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
         {/* EMPRESAS */}
         <section id="empresas" className="py-28 lg:py-36 -scroll-mt-4">
           <div className="max-w-7xl mx-auto px-6 lg:px-12">
-            <motion.div
+            <m.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
@@ -323,7 +337,7 @@ export function HomePage() {
               <p className="mt-6 max-w-xl text-muted-foreground leading-relaxed">
                 {t("home.eco.desc")}
               </p>
-            </motion.div>
+            </m.div>
 
             {/* 1 / 2 / 4 per row; the last row is centered */}
             <div className="mt-14 flex flex-wrap justify-center gap-5">
@@ -342,7 +356,7 @@ export function HomePage() {
         {/* GESTÃO / HANDSHAKE */}
         <section className="py-24 sm:py-28 lg:py-40 bg-cream">
           <div className="max-w-6xl mx-auto px-6 lg:px-12 grid md:grid-cols-12 gap-10 md:gap-16 items-center">
-            <motion.div
+            <m.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
@@ -352,13 +366,15 @@ export function HomePage() {
               <div className="overflow-hidden aspect-[4/5] max-h-[520px] shadow-elegant">
                 <img
                   src={handshakeImg}
+                  width={1024}
+                  height={1024}
                   alt={t("img.handshake")}
                   className="w-full h-full object-cover transition-transform duration-1000 hover:scale-105"
                   loading="lazy"
                 />
               </div>
-            </motion.div>
-            <motion.div
+            </m.div>
+            <m.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: "-80px" }}
@@ -379,13 +395,13 @@ export function HomePage() {
                 <p>{t("home.mgmt.p2")}</p>
                 <p className="text-muted-foreground">{t("home.mgmt.p3")}</p>
               </div>
-            </motion.div>
+            </m.div>
           </div>
         </section>
 
         {/* CTA */}
         <section className="py-24 lg:py-32">
-          <motion.div
+          <m.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-80px" }}
@@ -405,7 +421,7 @@ export function HomePage() {
             >
               {t("home.cta.btn")} →
             </a>
-          </motion.div>
+          </m.div>
         </section>
 
         {/* CONTATO */}
@@ -454,7 +470,7 @@ function ContactSection() {
     try {
       const res = await submitContact({ data: result.data });
       if (!res.ok) {
-        setSubmitError(t("contact.err.send"));
+        setSubmitError(t(res.reason === "limited" ? "contact.err.limit" : "contact.err.send"));
         return;
       }
       try {
@@ -480,7 +496,7 @@ function ContactSection() {
       aria-labelledby="contato-heading"
     >
       <div className="max-w-6xl mx-auto px-6 lg:px-12">
-        <motion.div
+        <m.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-80px" }}
@@ -503,7 +519,7 @@ function ContactSection() {
           <p className="mt-8 max-w-xl text-lg text-foreground/75 leading-relaxed">
             {t("contact.lead")}
           </p>
-        </motion.div>
+        </m.div>
 
         <div className="mt-16 max-w-2xl">
           <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6">

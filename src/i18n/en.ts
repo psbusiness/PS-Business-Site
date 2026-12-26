@@ -122,6 +122,8 @@ export const en: Record<string, string> = {
   "contact.privacy.link": "Privacy Policy",
   "footer.cookies": "Cookie preferences",
   "common.newTab": "(opens in a new tab)",
+  "contact.err.limit":
+    "You have already sent several messages. Wait a few minutes or write to contato@psbusiness.com.br.",
   "contact.err.send":
     "Your message could not be sent right now. Please try again or email contato@psbusiness.com.br.",
   "contact.err.generic": "Invalid field.",
