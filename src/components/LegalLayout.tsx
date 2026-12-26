@@ -40,7 +40,7 @@ export function LegalLayout({
           <div className="pt-10">
             <Link
               to={homePath(lang)}
-              className="inline-flex items-center gap-2 text-sm uppercase tracking-[0.2em] text-gold-soft hover:text-gold transition-colors"
+              className="inline-flex min-h-6 items-center gap-2 text-sm uppercase tracking-[0.2em] text-gold-soft hover:text-gold transition-colors"
             >
               ← {t("legal.back")}
             </Link>
