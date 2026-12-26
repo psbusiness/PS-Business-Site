@@ -163,7 +163,7 @@ const pt: Dict = {
     "Utilizamos cookies para melhorar sua experiência, analisar o tráfego e personalizar conteúdo, conforme a Lei Geral de Proteção de Dados (LGPD).",
   "cookies.accept": "Aceitar",
   "cookies.reject": "Recusar",
-  "cookies.more": "Saiba mais",
+  "cookies.more": "Saiba mais sobre privacidade",
   // Legal common
   "legal.updated": "Última atualização",
   "legal.back": "Voltar ao início",
@@ -321,7 +321,7 @@ const es: Dict = {
     "Utilizamos cookies para mejorar su experiencia, analizar el tráfico y personalizar contenido, conforme a las leyes de protección de datos vigentes (LGPD / Ley N° 6.534/20 PY).",
   "cookies.accept": "Aceptar",
   "cookies.reject": "Rechazar",
-  "cookies.more": "Más información",
+  "cookies.more": "Más información sobre privacidad",
   "legal.updated": "Última actualización",
   "legal.back": "Volver al inicio",
   "img.office": "Entorno corporativo PS Business Group",

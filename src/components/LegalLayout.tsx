@@ -20,7 +20,7 @@ export function LegalLayout({
   return (
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
-      <section className="pt-40 pb-12 lg:pt-52">
+      <section id="conteudo" className="pt-40 pb-12 lg:pt-52">
         <div className="max-w-3xl mx-auto px-6 lg:px-12">
           <div className="flex items-center gap-3 mb-8">
             <span className="h-px w-12 bg-gold" />

@@ -146,7 +146,7 @@ export const en: Record<string, string> = {
     "We use cookies to improve your experience, analyze traffic and personalize content, in accordance with applicable data protection laws (Brazil's LGPD / Paraguay's Law No. 6,534/20).",
   "cookies.accept": "Accept",
   "cookies.reject": "Reject",
-  "cookies.more": "Learn more",
+  "cookies.more": "Learn more about privacy",
   "legal.updated": "Last updated",
   "legal.back": "Back to home",
   "img.office": "PS Business Group corporate environment",
