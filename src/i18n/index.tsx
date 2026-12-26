@@ -137,6 +137,8 @@ const pt: Dict = {
   "contact.privacy.link": "Política de Privacidade",
   "footer.cookies": "Preferências de cookies",
   "common.newTab": "(abre em nova aba)",
+  "contact.err.limit":
+    "Você já enviou várias mensagens. Aguarde alguns minutos ou escreva para contato@psbusiness.com.br.",
   "contact.err.send":
     "Não foi possível enviar agora. Tente novamente ou escreva para contato@psbusiness.com.br.",
   "contact.err.generic": "Campo inválido.",
@@ -297,6 +299,8 @@ const es: Dict = {
   "contact.privacy.link": "Política de Privacidad",
   "footer.cookies": "Preferencias de cookies",
   "common.newTab": "(se abre en una pestaña nueva)",
+  "contact.err.limit":
+    "Ya envió varios mensajes. Espere unos minutos o escriba a contato@psbusiness.com.br.",
   "contact.err.send":
     "No se pudo enviar ahora. Intente de nuevo o escriba a contato@psbusiness.com.br.",
   "contact.err.generic": "Campo inválido.",
