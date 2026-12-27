@@ -27,7 +27,7 @@ bun run dev      # servidor de desenvolvimento
 bun run build    # build de produção
 bun run lint     # ESLint
 bun run test     # testes unitários
-bun run test:e2e # testes de ponta a ponta (antes: npx playwright install chromium)
+bun run test:e2e # testes de ponta a ponta (antes: npx playwright install chromium webkit)
 bun run format   # Prettier
 ```
 
@@ -71,7 +71,7 @@ O servidor aceita até 5 envios por visitante a cada 10 minutos (`src/lib/rate-l
 
 **Segurança** — `src/start.ts` aplica os cabeçalhos e a CSP (um nonce por página libera só os scripts do próprio servidor) e recusa envios do formulário vindos de outros sites. `vite.config.ts` repete os cabeçalhos fixos nos arquivos estáticos. Um script externo novo só funciona se a origem dele entrar na CSP em `src/lib/security-headers.ts`.
 
-**Testes** — `bun run test` (formulário, limite de envios, Analytics, traduções e empresas). `bun run test:e2e` testa no navegador os idiomas, os cookies, o formulário, o menu do celular e a página sem JavaScript, no computador e no celular, sem enviar nada ao Google. A CI roda tudo em cada pull request.
+**Testes** — `bun run test` (formulário, limite de envios, Analytics, traduções e empresas). `bun run test:e2e` testa no navegador os idiomas, os cookies, o formulário, o menu do celular e a página sem JavaScript, no computador, no celular e no motor do Safari, sem enviar nada ao Google. A CI roda tudo em cada pull request.
 
 ## Fluxo de trabalho: Lovable → GitHub → Vercel
 

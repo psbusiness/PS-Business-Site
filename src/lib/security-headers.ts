@@ -24,6 +24,7 @@ export function contentSecurityPolicy(nonce?: string) {
     "style-src 'self' 'unsafe-inline'",
     `script-src 'self' ${nonce ? `'nonce-${nonce}'` : "'unsafe-inline'"} https://www.googletagmanager.com https://www.google-analytics.com`,
     "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
-    "upgrade-insecure-requests",
+    // Not in development: Safari would also upgrade http://localhost and load nothing.
+    ...(nonce ? ["upgrade-insecure-requests"] : []),
   ].join("; ");
 }
