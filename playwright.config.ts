@@ -9,6 +9,8 @@ export default defineConfig({
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "celular", use: { ...devices["Pixel 7"] } },
+    // Safari engine: scrolls and focuses differently from Chrome.
+    { name: "iphone", use: { ...devices["iPhone 13"] } },
   ],
   webServer: {
     command: "bun run dev --host 127.0.0.1 --port 8080",

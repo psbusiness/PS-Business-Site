@@ -33,6 +33,16 @@ export function Contact() {
     }
   }, []);
 
+  // Takes the visitor to the first wrong field. It runs after the messages are on the page:
+  // Safari cancels a smooth scroll when the page changes in the middle of it.
+  useEffect(() => {
+    const first = Array.from(formRef.current?.elements ?? []).find(
+      (el) => (el as HTMLInputElement).name in errors,
+    ) as HTMLElement | undefined;
+    first?.focus({ preventScroll: true });
+    first?.scrollIntoView({ block: "center" });
+  }, [errors]);
+
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitting || sent) return;
@@ -48,8 +58,6 @@ export function Contact() {
       }
       setErrors(next);
       setSubmitting(false);
-      const first = Array.from(form.elements).find((el) => (el as HTMLInputElement).name in next);
-      (first as HTMLElement | undefined)?.focus();
       return;
     }
     if (result.data.website) {

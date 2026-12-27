@@ -7,6 +7,7 @@ it("only allows the server's own inline scripts in production", () => {
   const rule = scriptSrc(contentSecurityPolicy("abc123"));
   expect(rule).toContain("'nonce-abc123'");
   expect(rule).not.toContain("unsafe");
+  expect(contentSecurityPolicy("abc123")).toContain("upgrade-insecure-requests");
 });
 
 it("never allows eval nor framing by other sites", () => {

@@ -138,3 +138,23 @@ test("without JavaScript the text is visible", async ({ browser, baseURL }) => {
   expect(hidden).toBe(0);
   await context.close();
 });
+
+test("after a failed submit the first wrong field is on screen", async ({ page }) => {
+  await open(page, "/");
+  await page.getByRole("button", { name: "Recusar", exact: true }).click();
+  const submit = page.getByRole("button", { name: /enviar mensagem/i });
+  await submit.scrollIntoViewIfNeeded();
+  // Let the page stop: a scroll already in progress hides the defect.
+  await page.waitForTimeout(1000);
+  await submit.click();
+  await expect(page.locator("#nome")).toBeFocused();
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const field = document.querySelector("#nome")!.getBoundingClientRect();
+        const header = document.querySelector("header")!.getBoundingClientRect();
+        return field.top >= header.bottom && field.bottom <= window.innerHeight;
+      }),
+    )
+    .toBe(true);
+});
