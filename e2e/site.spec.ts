@@ -89,3 +89,52 @@ test("no page scrolls sideways and unknown addresses return 404", async ({ page 
   }
   expect((await page.goto("/nao-existe"))?.status()).toBe(404);
 });
+
+test("the phone menu never leaves the page locked nor hides its items", async ({ page }) => {
+  await page.setViewportSize({ width: 568, height: 320 });
+  await open(page, "/");
+  await page.getByRole("button", { name: "Recusar", exact: true }).click();
+  await page.locator("button[aria-controls=mobile-nav]").click();
+  const cta = page.locator("#mobile-nav a").last();
+  await cta.scrollIntoViewIfNeeded();
+  await expect(cta).toBeInViewport({ ratio: 1 });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect(page.locator("body")).toHaveCSS("overflow", /^visible|^auto/);
+});
+
+test("the form keeps the text when the language changes and focuses the first error", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await open(page, "/");
+  await page.locator("#msg").fill("Mensagem de teste automatizado.");
+  await page.getByRole("button", { name: /English/ }).click();
+  await expect(page).toHaveURL(/\/en/);
+  await expect(page.locator("#msg")).toHaveValue("Mensagem de teste automatizado.");
+  await page.getByRole("button", { name: /send message/i }).click();
+  await expect(page.locator("#nome")).toBeFocused();
+});
+
+test("refusing cookies after accepting removes the Analytics cookies", async ({ page }) => {
+  await open(page, "/");
+  await page.getByRole("button", { name: "Aceitar", exact: true }).click();
+  await page.evaluate(() => {
+    document.cookie = "_ga=x; path=/";
+    document.cookie = "_ga_TESTE=x; path=/";
+  });
+  await page.getByRole("button", { name: "Preferências de cookies" }).click();
+  await page.getByRole("button", { name: "Recusar", exact: true }).click();
+  expect(await page.evaluate(() => document.cookie)).not.toContain("_ga");
+});
+
+test("without JavaScript the text is visible", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  const page = await context.newPage();
+  await page.goto("/");
+  await expect(page.locator("#sobre h2")).toHaveCSS("opacity", "1");
+  const hidden = await page
+    .locator('main [style*="opacity:0"]')
+    .evaluateAll((els) => els.filter((e) => getComputedStyle(e).opacity !== "1").length);
+  expect(hidden).toBe(0);
+  await context.close();
+});

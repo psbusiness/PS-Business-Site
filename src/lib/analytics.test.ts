@@ -5,9 +5,12 @@ const added: { id: string }[] = [];
 
 beforeEach(() => {
   added.length = 0;
-  vi.stubGlobal("window", { location: { pathname: "/", search: "", href: "https://x/" } });
+  vi.stubGlobal("window", {
+    location: { hostname: "x", pathname: "/", search: "", href: "https://x/" },
+  });
   vi.stubGlobal("document", {
     title: "t",
+    cookie: "",
     getElementById: (id: string) => added.find((e) => e.id === id) ?? null,
     createElement: () => ({}),
     head: { appendChild: (e: { id: string }) => added.push(e) },

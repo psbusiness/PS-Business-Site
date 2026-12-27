@@ -9,7 +9,12 @@ export function LanguageSwitcher({ onDark = false }: { onDark?: boolean }) {
 
   const base = onDark ? "text-foreground/75" : "text-muted-foreground";
   const active = "text-foreground";
-  const labels: Record<Lang, string> = { pt: "Português", es: "Español (Paraguay)", en: "English" };
+  // Start with the visible text, so voice control and screen readers match it.
+  const labels: Record<Lang, string> = {
+    pt: "PT – Português",
+    es: "ES – Español (Paraguay)",
+    en: "EN – English",
+  };
 
   const choose = (l: Lang) => {
     setLang(l);

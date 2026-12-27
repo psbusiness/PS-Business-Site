@@ -63,4 +63,12 @@ export function grantAnalyticsConsent() {
 
 export function denyAnalyticsConsent() {
   window.gtag?.("consent", "update", { analytics_storage: "denied" });
+  // Refusing after having accepted also removes what Analytics had stored.
+  const domain = window.location.hostname.replace(/^www\./, "");
+  for (const pair of document.cookie.split("; ")) {
+    const name = pair.split("=")[0];
+    if (!/^_ga(_|$)/.test(name)) continue;
+    document.cookie = `${name}=; Max-Age=0; path=/`;
+    document.cookie = `${name}=; Max-Age=0; path=/; domain=.${domain}`;
+  }
 }

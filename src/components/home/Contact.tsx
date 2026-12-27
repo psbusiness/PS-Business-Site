@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { z } from "zod";
 import { contactSchema, submitContact } from "@/lib/contact";
 import { useT } from "@/i18n";
@@ -10,6 +10,13 @@ type FieldErrors = Partial<Record<keyof z.infer<typeof contactSchema>, string>>;
 
 const CONTACT_EMAIL = "contato@psbusiness.com.br";
 
+// What the visitor typed, kept only in this tab's memory: changing the language opens
+// another page (/es, /en) and would otherwise empty the form.
+let draft: Record<string, string> = {};
+
+const formValues = (form: HTMLFormElement) =>
+  Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+
 export function Contact() {
   const { t } = useT();
   const [sent, setSent] = useState(false);
@@ -18,14 +25,21 @@ export function Contact() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
+  useEffect(() => {
+    for (const [name, value] of Object.entries(draft)) {
+      const field = formRef.current?.elements.namedItem(name);
+      if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement)
+        field.value = value;
+    }
+  }, []);
+
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitting || sent) return;
     setSubmitting(true);
     setSubmitError(null);
     const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form).entries());
-    const result = contactSchema.safeParse(data);
+    const result = contactSchema.safeParse(formValues(form));
     if (!result.success) {
       const next: FieldErrors = {};
       for (const issue of result.error.issues) {
@@ -34,6 +48,8 @@ export function Contact() {
       }
       setErrors(next);
       setSubmitting(false);
+      const first = Array.from(form.elements).find((el) => (el as HTMLInputElement).name in next);
+      (first as HTMLElement | undefined)?.focus();
       return;
     }
     if (result.data.website) {
@@ -57,6 +73,7 @@ export function Contact() {
       } catch {
         // ignore
       }
+      draft = {};
       setSent(true);
     } catch {
       setSubmitError(t("contact.err.send"));
@@ -89,7 +106,15 @@ export function Contact() {
         </Reveal>
 
         <div className="mt-16 max-w-2xl">
-          <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-6">
+          <form
+            ref={formRef}
+            onSubmit={onSubmit}
+            onChange={(e) => {
+              draft = formValues(e.currentTarget);
+            }}
+            noValidate
+            className="space-y-6"
+          >
             <div className="hidden" aria-hidden="true">
               <label htmlFor="website">Website</label>
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />

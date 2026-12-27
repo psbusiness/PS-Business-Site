@@ -62,6 +62,7 @@ export const Route = createRootRoute({
         content:
           "Grupo empresarial binacional, Brasil e Paraguai, com 10 empresas em setores estratégicos.",
       },
+      { property: "og:image", content: "https://psbusiness.com.br/og-image.jpg" },
       { name: "robots", content: "index, follow" },
       { name: "theme-color", content: "#000000" },
     ],
@@ -131,6 +132,10 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang={htmlLang[routeLang ?? "pt"]}>
       <head>
         <HeadContent />
+        {/* Sections fade in with JavaScript; without it, show everything. */}
+        <noscript>
+          <style>{`[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
       </head>
       <body>
         {children}
