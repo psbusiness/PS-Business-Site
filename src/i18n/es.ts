@@ -25,7 +25,7 @@ export const es: Record<string, string> = {
   "home.hero.title.a": "Conexiones que",
   "meta.title": "PS Business Group — Conexiones que impulsan el futuro",
   "meta.description":
-    "Grupo empresarial binacional (Paraguay y Brasil) con 10 empresas en logística, agronegocio, educación, deporte, capital, inmobiliario, viajes, jurídico, automotriz y lifestyle.",
+    "Grupo binacional (Paraguay y Brasil) con 10 empresas: logística, agronegocio, educación, deporte, capital, inmuebles, viajes, jurídico, automotriz y lifestyle.",
   "home.hero.title.b": "impulsan",
   "home.hero.title.c": "el futuro.",
   "home.hero.subtitle":
