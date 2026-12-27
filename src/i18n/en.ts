@@ -19,7 +19,7 @@ export const en: Record<string, string> = {
   "tag.opExcellence": "Operational excellence",
   "meta.title": "PS Business Group — Connections that drive the future",
   "meta.description":
-    "Binational business group (Brazil and Paraguay) with 10 companies in logistics, agribusiness, education, sports, capital, real estate, travel, legal, automotive and lifestyle.",
+    "Group in Brazil and Paraguay with 10 companies: logistics, agribusiness, education, sports, capital, real estate, travel, legal, automotive, lifestyle.",
   "home.hero.title.a": "Connections that",
   "home.hero.title.b": "drive",
   "home.hero.title.c": "the future.",

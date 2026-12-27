@@ -13,6 +13,10 @@ describe("translations", () => {
     expect(Object.entries(dicts[lang]).filter(([, v]) => !v.trim())).toEqual([]);
   });
 
+  it.each(["pt", "es", "en"] as const)("%s description fits in a Google result", (lang) => {
+    expect(dicts[lang]["meta.description"].length).toBeLessThanOrEqual(160);
+  });
+
   it("maps each language to its home page and back", () => {
     for (const lang of ["es", "en"] as const) expect(langFromPath(homePath(lang))).toBe(lang);
   });
