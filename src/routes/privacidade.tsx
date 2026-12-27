@@ -19,6 +19,7 @@ export const Route = createFileRoute("/privacidade")({
         content: "Privacidade e proteção de dados do PS Business Group no Brasil e Paraguai.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://psbusiness.com.br/privacidade" },
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://psbusiness.com.br/privacidade" }],

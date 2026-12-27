@@ -39,6 +39,17 @@ export function SiteHeader() {
     };
   }, [open]);
 
+  // Close the mobile menu when the screen becomes wide (rotating the phone): the menu
+  // is hidden there, but the page would stay locked without scrolling.
+  useEffect(() => {
+    const wide = window.matchMedia("(min-width: 768px)");
+    const onChange = () => {
+      if (wide.matches) setOpen(false);
+    };
+    wide.addEventListener("change", onChange);
+    return () => wide.removeEventListener("change", onChange);
+  }, []);
+
   // Close the mobile menu with Escape
   useEffect(() => {
     if (!open) return;
@@ -88,6 +99,8 @@ export function SiteHeader() {
           <img
             src={logo}
             alt="PS Business Group"
+            width={48}
+            height={48}
             className="h-12 w-12 object-contain select-none transition-transform duration-300 group-hover:scale-105"
           />
           <div className="leading-tight text-gold-soft">
@@ -164,7 +177,10 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <div id="mobile-nav" className="md:hidden glass border-t border-border/40">
+        <div
+          id="mobile-nav"
+          className="md:hidden glass max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border/40"
+        >
           <nav className="px-6 py-6 flex flex-col gap-5 text-base" aria-label={t("nav.mobile")}>
             <Link
               to={home}

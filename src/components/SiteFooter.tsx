@@ -16,7 +16,13 @@ export function SiteFooter() {
         <div className="grid md:grid-cols-12 gap-12">
           <div className="md:col-span-4">
             <div className="flex items-center gap-4 mb-6">
-              <img src={logo} alt="PS Business Group" className="h-12 w-12 object-contain" />
+              <img
+                src={logo}
+                alt="PS Business Group"
+                width={48}
+                height={48}
+                className="h-12 w-12 object-contain"
+              />
               <div>
                 <div className="font-display text-lg tracking-[0.15em] text-gold-soft">
                   PS BUSINESS
