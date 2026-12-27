@@ -4,6 +4,26 @@ Data: 30/11/2026 · Base: commit `2b5fcc9` · Tipo: leitura de código (sem buil
 
 Não foram abertos: `termos.tsx`, `aviso-legal.tsx`, `legal-en.tsx`, `styles.css`, `LegalLayout`, `useActiveSection`. Os pontos jurídicos são alertas, não parecer.
 
+## Situação em 25/12/2026
+
+O texto abaixo é o diagnóstico original, de novembro. O que mudou desde então:
+
+| Ponto | Situação |
+|---|---|
+| Formulário podia perder contatos | Resolvido: o servidor confirma com o Google antes de mostrar "enviada" |
+| Conteúdo binacional não exibido | Resolvido; os textos que sobraram sem uso foram removidos |
+| Idiomas não indexáveis | Resolvido: `/`, `/es` e `/en` com `hreflang` |
+| Domínio nos metadados | Resolvido: tudo em `psbusiness.com.br` |
+| Desempenho | Resolvido: WebP, fontes no próprio site, animação reduzida |
+| Acessibilidade | Resolvido nos pontos citados; falta teste com leitor de tela real |
+| Componentes e dependências sem uso, dois lockfiles | Resolvido |
+| Imagem de compartilhamento em servidor externo | Resolvido: `public/og-image.jpg` |
+| Testes automatizados | Resolvido: unitários e de ponta a ponta, na CI |
+| Revisão jurídica da privacidade | **Aberto**: CNPJ, endereço, nome do encarregado e lei paraguaia citada |
+| Credibilidade: números do grupo, páginas por empresa | **Aberto**: decisão de conteúdo |
+| Sites das empresas | **Aberto**: 9 de 10 fora do ar |
+| Nitro em versão beta | **Aberto**: é a versão que o Lovable e o TanStack Start usam |
+
 ## Visão geral
 
 | Área | Situação |

@@ -16,10 +16,7 @@ export const en: Record<string, string> = {
   "tag.about": "About the group",
   "tag.contact": "Contact",
   "tag.management": "Management",
-  "tag.building": "Building a presence",
   "tag.opExcellence": "Operational excellence",
-  "tag.globalMindset": "Global mindset",
-  "tag.positioning": "Our positioning",
   "meta.title": "PS Business Group — Connections that drive the future",
   "meta.description":
     "Binational business group (Brazil and Paraguay) with 10 companies in logistics, agribusiness, education, sports, capital, real estate, travel, legal, automotive and lifestyle.",
@@ -30,7 +27,6 @@ export const en: Record<string, string> = {
     "Every partnership is more than an agreement: trust, a shared vision and a commitment to sustainable growth.",
   "home.hero.ctaCompanies": "Explore our companies",
   "home.hero.ctaAbout": "About the group",
-  "home.scroll": "Scroll",
   "home.principles.lead":
     "Through a strategic, structured approach, we connect opportunities, develop businesses and strengthen companies across different sectors and markets.",
   "home.p1.t": "Transparency",
@@ -45,7 +41,6 @@ export const en: Record<string, string> = {
   "home.eco.titleB": "growth",
   "home.eco.desc":
     "PS Business Group is more than a business group — it is an ecosystem ready to navigate complex environments and deliver consistent impact.",
-  "home.eco.viewAll": "View all companies",
   "home.mgmt.title": "Integrated management, consistent results.",
   "home.mgmt.p1":
     "We take an integrated approach to management, bringing processes, people and technology together to deliver consistent, scalable results.",
@@ -89,25 +84,13 @@ export const en: Record<string, string> = {
   "about.global.b2.d": "Every move guided by analysis and purpose.",
   "about.global.b3.t": "Grow with structure",
   "about.global.b3.d": "Sustainable expansion that creates real value.",
-  "about.cta.btn": "Contact the group",
-  "about.cta.lead.a": "We are building more than companies.",
-  "about.cta.lead.b": "We are building a presence.",
-  "companies.tag": "Group companies",
-  "companies.titleA": "An ecosystem of",
-  "companies.titleB": "growth",
-  "companies.desc":
-    "We connect opportunities, develop businesses and strengthen companies across different sectors and markets — all guided by the same principles of transparency, security, performance and strategic expansion.",
   "companies.visit": "Visit website",
+  "companies.soon": "Website coming soon",
   "companies.initials": "Initials",
   "contact.titleA": "Connections that",
   "contact.titleB": "drive the future",
   "contact.lead":
     "For partnerships, business opportunities or press inquiries, leave us a message. Every partnership is more than an agreement.",
-  "contact.email": "Email",
-  "contact.region": "Operations",
-  "contact.regionV": "Binational · Brazil · Paraguay",
-  "contact.group": "Group",
-  "contact.groupV": "10 companies in strategic sectors",
   "contact.f.name": "Name",
   "contact.f.company": "Company",
   "contact.f.email": "Email",
@@ -122,6 +105,8 @@ export const en: Record<string, string> = {
   "contact.privacy.link": "Privacy Policy",
   "footer.cookies": "Cookie preferences",
   "common.newTab": "(opens in a new tab)",
+  "contact.err.limit":
+    "You have already sent several messages. Wait a few minutes or write to contato@psbusiness.com.br.",
   "contact.err.send":
     "Your message could not be sent right now. Please try again or email contato@psbusiness.com.br.",
   "contact.err.generic": "Invalid field.",
@@ -133,14 +118,12 @@ export const en: Record<string, string> = {
   "footer.tagline":
     "Connections that drive the future. Business intelligence, efficient management and a long-term vision across different sectors and markets.",
   "footer.nav": "Navigation",
-  "footer.contact": "Contact",
   "footer.location": "Brazil · Paraguay",
   "footer.legal": "Legal",
   "footer.privacy": "Privacy Policy",
   "footer.terms": "Terms of Use",
   "footer.legalNotice": "Legal Notice",
   "footer.rights": "All rights reserved.",
-  "footer.building": "Building a presence.",
   "footer.subtitle": "GROUP",
   "cookies.text":
     "We use cookies to improve your experience, analyze traffic and personalize content, in accordance with applicable data protection laws (Brazil's LGPD / Paraguay's Law No. 6,534/20).",

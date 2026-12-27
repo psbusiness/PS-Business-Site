@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import type { Company } from "@/data/companies";
 import { useT } from "@/i18n";
 
@@ -21,11 +21,13 @@ export function CompanyCard({ company, index }: { company: Company; index: numbe
       : lang === "es"
         ? company.descriptionEs
         : company.description;
+  const Card = company.url ? m.a : m.div;
+  const link = company.url
+    ? { href: company.url, target: "_blank", rel: "noopener noreferrer" }
+    : {};
   return (
-    <motion.a
-      href={company.url}
-      target="_blank"
-      rel="noopener noreferrer"
+    <Card
+      {...link}
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
@@ -37,12 +39,14 @@ export function CompanyCard({ company, index }: { company: Company; index: numbe
         <span className="text-xs uppercase tracking-[0.2em] text-foreground/75">
           {String(index + 1).padStart(2, "0")} / {sector}
         </span>
-        <span
-          aria-hidden
-          className="text-gold-soft opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-2 group-hover:translate-x-0 text-lg"
-        >
-          ↗
-        </span>
+        {company.url && (
+          <span
+            aria-hidden
+            className="text-gold-soft opacity-0 group-hover:opacity-100 transition-all duration-500 -translate-x-2 group-hover:translate-x-0 text-lg"
+          >
+            ↗
+          </span>
+        )}
       </div>
 
       {/* Logo — same square tile for every company */}
@@ -73,20 +77,22 @@ export function CompanyCard({ company, index }: { company: Company; index: numbe
       <div className="flex flex-1 flex-col border-t border-border pt-5">
         <h3 className="font-display text-xl mb-2 text-balance">
           {company.name}
-          <span className="sr-only"> {t("common.newTab")}</span>
+          {company.url && <span className="sr-only"> {t("common.newTab")}</span>}
         </h3>
         <p className="text-sm text-muted-foreground leading-relaxed text-pretty flex-1">
           {description}
         </p>
 
         <div className="mt-5 inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.2em] text-gold-soft group-hover:text-foreground transition-colors duration-300">
-          <span>{t("companies.visit")}</span>
-          <span className="h-px w-6 bg-current transition-all duration-500 group-hover:w-12" />
+          <span>{t(company.url ? "companies.visit" : "companies.soon")}</span>
+          {company.url && (
+            <span className="h-px w-6 bg-current transition-all duration-500 group-hover:w-12" />
+          )}
         </div>
       </div>
 
       {/* Bottom accent line */}
       <div className="absolute inset-x-0 bottom-0 h-[2px] bg-gradient-to-r from-transparent via-gold-soft to-transparent scale-x-0 group-hover:scale-x-100 origin-center transition-transform duration-700" />
-    </motion.a>
+    </Card>
   );
 }

@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { useT } from "@/i18n";
-import { grantAnalyticsConsent, denyAnalyticsConsent } from "@/components/Analytics";
-
-const KEY = "ps-cookies-consent";
-export const OPEN_COOKIE_PREFS_EVENT = "ps-open-cookie-prefs";
-
-export function openCookiePreferences() {
-  if (typeof window !== "undefined") window.dispatchEvent(new Event(OPEN_COOKIE_PREFS_EVENT));
-}
+import { denyAnalyticsConsent, grantAnalyticsConsent } from "@/lib/analytics";
+import {
+  onOpenCookiePreferences,
+  readConsent,
+  saveConsent,
+  type Consent,
+} from "@/lib/cookie-consent";
 
 export function CookieBanner() {
   const { t } = useT();
@@ -18,12 +17,7 @@ export function CookieBanner() {
   const returnFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem(KEY);
-      if (!saved) setVisible(true);
-    } catch {
-      // ignore
-    }
+    if (!readConsent()) setVisible(true);
   }, []);
 
   useEffect(() => {
@@ -32,8 +26,7 @@ export function CookieBanner() {
       setReopened(true);
       setVisible(true);
     };
-    window.addEventListener(OPEN_COOKIE_PREFS_EVENT, open);
-    return () => window.removeEventListener(OPEN_COOKIE_PREFS_EVENT, open);
+    return onOpenCookiePreferences(open);
   }, []);
 
   useEffect(() => {
@@ -48,12 +41,8 @@ export function CookieBanner() {
     }
   };
 
-  const decide = (value: "accepted" | "rejected") => {
-    try {
-      localStorage.setItem(KEY, value);
-    } catch {
-      // ignore
-    }
+  const decide = (value: Consent) => {
+    saveConsent(value);
     if (value === "accepted") grantAnalyticsConsent();
     else denyAnalyticsConsent();
     close();
