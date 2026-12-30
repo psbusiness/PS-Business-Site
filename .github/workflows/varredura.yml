@@ -5,27 +5,15 @@ on:
 permissions:
   contents: read
 jobs:
-  tls:
+  malformados:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
-      - name: TLS
+      - name: Enderecos malformados no site real
         run: |
-          for h in psbusiness.com.br www.psbusiness.com.br novusmundi.psbusiness.com.br horinrealestate.psbusiness.com.br; do
-            echo "== $h"
-            echo | openssl s_client -connect $h:443 -servername $h 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName || true
-            for v in tls1 tls1_1 tls1_2 tls1_3; do
-              r=$(echo | openssl s_client -connect $h:443 -servername $h -$v -cipher 'ALL:@SECLEVEL=0' 2>&1 | grep -E "Protocol *:|Cipher is|alert|no protocols" | head -2 | tr '\n' ' '); echo "$v: $r"
-            done
+          for p in '/%' '/%zz' '/%E0%A4%A' '/assets/%' '/%00' '/_serverFn/%' '/_serverFn/x' '/..%2f..%2fetc/passwd' '/'; do
+            printf '%-28s ' "$p"; curl -s --path-as-is -o /tmp/r -w '%{http_code} %{size_download} ' "https://psbusiness.com.br$p"; grep -ciE 'stack|node_modules|/var/task' /tmp/r || true
           done
-          git clone -q --depth 1 https://github.com/testssl/testssl.sh /tmp/t
-          /tmp/t/testssl.sh --quiet --color 0 --ip one -p -S -U -h --warnings off https://psbusiness.com.br || true
-  zap-passivo:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - name: ZAP passivo no site real
-        run: docker run --rm -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t https://psbusiness.com.br -m 2 -I
   copia:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -36,11 +24,12 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - run: bun install --frozen-lockfile
       - run: bun run build
+      - run: bun bun.lockb > yarn.lock
       - name: Trivy
         run: docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs --scanners vuln,secret,misconfig --include-dev-deps --skip-dirs node_modules --skip-dirs .vercel --no-progress /src
       - name: ZAP ativo na copia isolada, Google simulado
         run: |
           (node --import ./scan/stub.mjs ./scan/s.mjs "$PWD" 4102 > /tmp/s.log 2>&1 &)
           sleep 4; curl -sI http://127.0.0.1:4102/ | head -1
-          docker run --rm --network host -t ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py -t http://127.0.0.1:4102 -m 3 -T 25 -I
-          echo "servidor ainda responde: $(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4102/)"; grep -c FORM_POST /tmp/s.log || true
+          docker run --rm --network host -t ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py -t http://127.0.0.1:4102 -j -m 4 -T 30 -I
+          echo "servidor ainda responde: $(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4102/)"; echo "envios ao Google simulado: $(grep -c FORM_POST /tmp/s.log)"; grep ERRO /tmp/s.log | sort | uniq -c | sort -rn | head -20 || true
