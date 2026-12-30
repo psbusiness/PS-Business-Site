@@ -21,7 +21,7 @@ O texto abaixo é o diagnóstico original, de novembro. O que mudou desde então
 | Testes automatizados | Resolvido: unitários e de ponta a ponta, na CI |
 | Revisão jurídica da privacidade | **Aberto**: CNPJ, endereço, nome do encarregado e lei paraguaia citada |
 | Credibilidade: números do grupo, páginas por empresa | **Aberto**: decisão de conteúdo |
-| Sites das empresas | **Aberto**: 9 de 10 fora do ar |
+| Sites das empresas | **Aberto**: 8 de 10 fora do ar; Libertare e Novus Mundi no ar |
 | Nitro em versão beta | **Aberto**: é a versão que o Lovable e o TanStack Start usam |
 
 ## Visão geral
