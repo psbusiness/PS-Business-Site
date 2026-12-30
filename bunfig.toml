@@ -1,2 +1,5 @@
 [install]
 saveTextLockfile = false
+# A malicious release is usually found and removed within days: only accept packages
+# published at least 3 days ago (in seconds).
+minimumReleaseAge = 259200

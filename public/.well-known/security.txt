@@ -1,0 +1,4 @@
+Contact: mailto:contato@psbusiness.com.br
+Expires: 2027-12-30T00:00:00.000Z
+Preferred-Languages: pt, es, en
+Canonical: https://psbusiness.com.br/.well-known/security.txt

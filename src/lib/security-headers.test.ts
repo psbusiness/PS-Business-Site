@@ -16,3 +16,11 @@ it("never allows eval nor framing by other sites", () => {
     expect(csp).toContain("frame-ancestors 'self'");
   }
 });
+
+it("limits Google to the Analytics tag and images to known places", () => {
+  const csp = contentSecurityPolicy("abc123");
+  // The whole host would also serve Tag Manager containers created by anyone.
+  expect(scriptSrc(csp)).toMatch(/https:\/\/www\.googletagmanager\.com\/gtag\/$/);
+  const img = csp.split("; ").find((d) => d.startsWith("img-src"));
+  expect(img?.split(" ")).not.toContain("https:");
+});

@@ -5,6 +5,8 @@ export const staticSecurityHeaders = {
   "x-frame-options": "SAMEORIGIN",
   "referrer-policy": "strict-origin-when-cross-origin",
   "permissions-policy": "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+  // Pages opened from here, or that open this one, cannot reach its window.
+  "cross-origin-opener-policy": "same-origin",
 };
 
 /**
@@ -19,10 +21,10 @@ export function contentSecurityPolicy(nonce?: string) {
     "object-src 'none'",
     "frame-ancestors 'self'",
     "form-action 'self'",
-    "img-src 'self' data: blob: https:",
+    "img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com",
     "font-src 'self' data:",
     "style-src 'self' 'unsafe-inline'",
-    `script-src 'self' ${nonce ? `'nonce-${nonce}'` : "'unsafe-inline'"} https://www.googletagmanager.com https://www.google-analytics.com`,
+    `script-src 'self' ${nonce ? `'nonce-${nonce}'` : "'unsafe-inline'"} https://www.googletagmanager.com/gtag/`,
     "connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
     // Not in development: Safari would also upgrade http://localhost and load nothing.
     ...(nonce ? ["upgrade-insecure-requests"] : []),
