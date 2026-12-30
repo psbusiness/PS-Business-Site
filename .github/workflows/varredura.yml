@@ -1,0 +1,46 @@
+name: Varredura temporaria
+on:
+  push:
+    branches: [claude/varredura-temporaria-30-12]
+permissions:
+  contents: read
+jobs:
+  tls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: TLS
+        run: |
+          for h in psbusiness.com.br www.psbusiness.com.br novusmundi.psbusiness.com.br horinrealestate.psbusiness.com.br; do
+            echo "== $h"
+            echo | openssl s_client -connect $h:443 -servername $h 2>/dev/null | openssl x509 -noout -subject -issuer -dates -ext subjectAltName || true
+            for v in tls1 tls1_1 tls1_2 tls1_3; do
+              r=$(echo | openssl s_client -connect $h:443 -servername $h -$v -cipher 'ALL:@SECLEVEL=0' 2>&1 | grep -E "Protocol *:|Cipher is|alert|no protocols" | head -2 | tr '\n' ' '); echo "$v: $r"
+            done
+          done
+          git clone -q --depth 1 https://github.com/testssl/testssl.sh /tmp/t
+          /tmp/t/testssl.sh --quiet --color 0 --ip one -p -S -U -h --warnings off https://psbusiness.com.br || true
+  zap-passivo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: ZAP passivo no site real
+        run: docker run --rm -t ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t https://psbusiness.com.br -m 2 -I
+  copia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - name: Trivy
+        run: docker run --rm -v "$PWD:/src" aquasec/trivy:latest fs --scanners vuln,secret,misconfig --include-dev-deps --skip-dirs node_modules --skip-dirs .vercel --no-progress /src
+      - name: ZAP ativo na copia isolada, Google simulado
+        run: |
+          (node --import ./scan/stub.mjs ./scan/s.mjs "$PWD" 4102 > /tmp/s.log 2>&1 &)
+          sleep 4; curl -sI http://127.0.0.1:4102/ | head -1
+          docker run --rm --network host -t ghcr.io/zaproxy/zaproxy:stable zap-full-scan.py -t http://127.0.0.1:4102 -m 3 -T 25 -I
+          echo "servidor ainda responde: $(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:4102/)"; grep -c FORM_POST /tmp/s.log || true

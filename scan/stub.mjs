@@ -1,0 +1,1 @@
+const o=globalThis.fetch;let n=0;globalThis.fetch=(u,i)=>{if(String(u?.url??u).includes('docs.google.com')){n++;console.log('FORM_POST',n,decodeURIComponent(String(i?.body)).slice(0,160));const r=new Response('ok',{status:200});Object.defineProperty(r,'url',{value:String(u?.url??u)});return Promise.resolve(r)}return o(u,i)};
