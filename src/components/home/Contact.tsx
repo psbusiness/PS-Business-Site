@@ -26,6 +26,10 @@ export function Contact() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const goToError = useRef(false);
+  // Until React takes over, the browser itself would submit the form: the message would be
+  // lost and, without method="post", the visitor's data would end up in the page address.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
 
   useEffect(() => {
     for (const [name, value] of Object.entries(draft)) {
@@ -130,6 +134,7 @@ export function Contact() {
         <div className="mt-16 max-w-2xl">
           <form
             ref={formRef}
+            method="post"
             onSubmit={onSubmit}
             onChange={(e) => {
               draft = formValues(e.currentTarget);
@@ -216,7 +221,7 @@ export function Contact() {
             </p>
             <button
               type="submit"
-              disabled={sent || submitting}
+              disabled={!ready || sent || submitting}
               aria-busy={submitting}
               className="inline-flex items-center gap-3 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm uppercase tracking-[0.2em] hover:shadow-gold transition-all duration-500 disabled:opacity-50"
             >

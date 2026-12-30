@@ -12,7 +12,13 @@ import { staticSecurityHeaders } from "./src/lib/security-headers";
 const nitro = {
   preset: "vercel",
   // Static files are served without going through src/start.ts.
-  routeRules: { "/**": { headers: staticSecurityHeaders } },
+  // On Vercel only the first matching rule counts, so /assets repeats the headers.
+  routeRules: {
+    "/assets/**": {
+      headers: { ...staticSecurityHeaders, "cache-control": "public, max-age=31536000, immutable" },
+    },
+    "/**": { headers: staticSecurityHeaders },
+  },
 };
 
 export default defineConfig({ nitro });
