@@ -50,14 +50,21 @@ export function SiteHeader() {
     return () => wide.removeEventListener("change", onChange);
   }, []);
 
-  // Close the mobile menu with Escape
+  // Close the mobile menu with Escape or by tapping outside it
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
+    const onPointer = (e: PointerEvent) => {
+      if (!(e.target as Element).closest("header")) setOpen(false);
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onPointer);
+    };
   }, [open]);
 
   const goToSection = (e: React.MouseEvent, id: string) => {
@@ -95,17 +102,23 @@ export function SiteHeader() {
       </a>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
-        <Link to={home} className="flex items-center gap-3 group">
+        {/* The vw limits only act when the visitor enlarges the text on a phone: without them
+            the name would run under the menu button. */}
+        <Link to={home} className="flex items-center gap-[min(0.75rem,3.75vw)] group">
           <img
             src={logo}
             alt="PS Business Group"
             width={48}
             height={48}
-            className="h-12 w-12 object-contain select-none transition-transform duration-300 group-hover:scale-105"
+            className="size-[min(3rem,15vw)] object-contain select-none transition-transform duration-300 group-hover:scale-105"
           />
           <div className="leading-tight text-gold-soft">
-            <div className="font-display text-base tracking-[0.15em] uppercase">PS BUSINESS</div>
-            <div className="text-xs uppercase tracking-[0.3em] text-gold-soft">Group</div>
+            <div className="font-display text-[min(1rem,5vw)]/normal whitespace-nowrap tracking-[0.15em] uppercase">
+              PS BUSINESS
+            </div>
+            <div className="text-[min(0.75rem,3.75vw)]/[1.3333] uppercase tracking-[0.3em] text-gold-soft">
+              Group
+            </div>
           </div>
         </Link>
 
@@ -170,7 +183,7 @@ export function SiteHeader() {
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
-          className={`md:hidden inline-flex items-center justify-center h-10 w-10 ${onDark ? "text-white" : "text-foreground"}`}
+          className={`md:hidden inline-flex items-center justify-center shrink-0 size-[min(2.5rem,12.5vw)] ${onDark ? "text-white" : "text-foreground"}`}
         >
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </button>

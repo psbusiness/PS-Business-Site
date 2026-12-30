@@ -16,7 +16,7 @@ export function About() {
           </h2>
         </Reveal>
 
-        <div className="mt-14 grid md:grid-cols-12 gap-12 items-start">
+        <div className="mt-14 grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
           <Reveal className="md:col-span-7 space-y-6 text-lg leading-relaxed text-foreground/80">
             <p>{t("about.p1")}</p>
             <p>{t("about.p2")}</p>
@@ -38,7 +38,7 @@ export function About() {
           </Reveal>
         </div>
 
-        <Reveal className="mt-20 grid md:grid-cols-12 gap-12 items-start">
+        <Reveal className="mt-20 grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
           <div className="md:col-span-5">
             <SectionTag className="mb-6">{t("tag.opExcellence")}</SectionTag>
             <h3 className="font-display text-3xl md:text-4xl leading-tight text-balance">
@@ -47,7 +47,7 @@ export function About() {
           </div>
           <div className="md:col-span-7 space-y-6 text-base leading-relaxed text-foreground/80">
             <p>{t("about.op.p1")}</p>
-            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3 pt-4">
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 pt-4">
               {[
                 t("about.op.l1"),
                 t("about.op.l2"),
@@ -70,11 +70,11 @@ export function About() {
             {t("about.global.titleA")}{" "}
             <span className="italic text-gold-soft">{t("about.global.titleB")}</span>
           </h3>
-          <div className="mt-8 grid md:grid-cols-2 gap-8 text-base leading-relaxed text-foreground/80 max-w-4xl">
+          <div className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-8 text-base leading-relaxed text-foreground/80 max-w-4xl">
             <p>{t("about.global.p1")}</p>
             <p>{t("about.global.p2")}</p>
           </div>
-          <div className="mt-12 grid sm:grid-cols-3 gap-[1px] bg-border/50">
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-[1px] bg-border/50">
             {[1, 2, 3].map((n) => (
               <div key={n} className="bg-cream p-6 lg:p-8">
                 <h4 className="font-display text-xl mb-2">{t(`about.global.b${n}.t`)}</h4>

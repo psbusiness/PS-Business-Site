@@ -35,7 +35,7 @@ export function CompanyCard({ company, index }: { company: Company; index: numbe
       className="group relative flex h-full w-full flex-col bg-card shadow-card border border-border hover:border-gold-soft/40 transition-all duration-500 overflow-hidden p-6 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft"
     >
       {/* Top meta */}
-      <div className="flex items-start justify-between mb-5 gap-2">
+      <div className="flex items-start justify-between mb-5 gap-2 sm:min-h-8">
         <span className="text-xs uppercase tracking-[0.2em] text-foreground/75">
           {String(index + 1).padStart(2, "0")} / {sector}
         </span>

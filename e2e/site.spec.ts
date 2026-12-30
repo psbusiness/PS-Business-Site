@@ -194,3 +194,66 @@ test("form errors and the open phone menu are readable", async ({ page }) => {
   await expect(page.locator("#nome-error")).toBeVisible();
   expect(await accessibilityViolations(page, "form")).toEqual([]);
 });
+
+async function fillForm(page: Page) {
+  await page.locator("#nome").fill("Teste automatizado");
+  await page.locator("#email").fill("teste@exemplo.com");
+  await page.locator("#assunto").fill("Teste");
+  await page.locator("#msg").fill("Mensagem de teste automatizado.");
+}
+
+test("a page from another server (hotel Wi-Fi login) is never taken as sent", async ({ page }) => {
+  await open(page, "/");
+  await page.route(/_serverFn/, (route) =>
+    route.fulfill({ status: 200, contentType: "text/html", body: "<html>Wi-Fi login</html>" }),
+  );
+  await fillForm(page);
+  await page.getByRole("button", { name: /enviar mensagem/i }).click();
+  await expect(page.getByRole("alert")).toContainText("contato@psbusiness.com.br");
+  await expect(page.getByText("Recebemos sua mensagem")).toHaveCount(0);
+  await expect(page.locator("#msg")).toHaveValue("Mensagem de teste automatizado.");
+});
+
+test("when the server does not answer, the visitor is told and can try again", async ({ page }) => {
+  await open(page, "/");
+  await page.route(/_serverFn/, () => {});
+  await fillForm(page);
+  await page.getByRole("button", { name: /enviar mensagem/i }).click();
+  await expect(page.getByRole("alert")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByRole("button", { name: /enviar mensagem/i })).toBeEnabled();
+});
+
+test("fields stop at the accepted size and an error goes away once fixed", async ({ page }) => {
+  await open(page, "/");
+  await page.getByRole("button", { name: "Recusar", exact: true }).click();
+  await expect(page.locator("#nome")).toHaveAttribute("maxlength", "100");
+  await expect(page.locator("#empresa")).toHaveAttribute("maxlength", "120");
+  await expect(page.locator("#nome")).toHaveAttribute("autocomplete", "name");
+  await page.getByRole("button", { name: /enviar mensagem/i }).click();
+  await expect(page.locator("#email-error")).toBeVisible();
+  await page.locator("#email").pressSequentially("ana@exemplo.com");
+  await expect(page.locator("#email-error")).toHaveCount(0);
+  // Clearing one error must not move the visitor to another field while typing.
+  await expect(page.locator("#email")).toBeFocused();
+  await expect(page.locator("#email")).toHaveValue("ana@exemplo.com");
+  await expect(page.locator("#nome-error")).toBeVisible();
+});
+
+test("tapping outside closes the phone menu; large text does not cut the page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  await open(page, "/");
+  await page.getByRole("button", { name: "Recusar", exact: true }).click();
+  await page.locator("button[aria-controls=mobile-nav]").click();
+  await page.mouse.click(200, 760);
+  await expect(page.locator("#mobile-nav")).toHaveCount(0);
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  const extra = await page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+  expect(extra).toBeLessThanOrEqual(0);
+  const brand = await page.getByText("PS BUSINESS", { exact: true }).first().boundingBox();
+  const button = await page.locator("button[aria-controls=mobile-nav]").boundingBox();
+  expect(brand!.x + brand!.width).toBeLessThanOrEqual(button!.x);
+});

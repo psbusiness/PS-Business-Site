@@ -21,7 +21,7 @@ export function Principles() {
           </h2>
         </m.div>
 
-        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-border/50">
+        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[1px] bg-border/50">
           {[
             { n: "01", t: t("home.p1.t"), d: t("home.p1.d") },
             { n: "02", t: t("home.p2.t"), d: t("home.p2.d") },

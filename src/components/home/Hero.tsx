@@ -65,7 +65,7 @@ export function Hero() {
           >
             <a
               href="#empresas"
-              className="group inline-flex items-center gap-3 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm uppercase tracking-[0.2em] hover:shadow-gold transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft"
+              className="group inline-flex max-w-full items-center gap-3 bg-gold-gradient text-primary-foreground px-8 py-4 text-sm uppercase tracking-[0.2em] hover:shadow-gold transition-all duration-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-soft"
             >
               {t("home.hero.ctaCompanies")}
               <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>

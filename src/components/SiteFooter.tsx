@@ -13,9 +13,9 @@ export function SiteFooter() {
   return (
     <footer className="bg-noir text-foreground relative">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 py-20">
-        <div className="grid md:grid-cols-12 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
           <div className="md:col-span-4">
-            <div className="flex items-center gap-4 mb-6">
+            <div className="flex flex-wrap items-center gap-4 mb-6">
               <img
                 src={logo}
                 alt="PS Business Group"
@@ -38,7 +38,7 @@ export function SiteFooter() {
             <p className="mt-4 text-sm text-foreground/80">
               <a
                 href="mailto:contato@psbusiness.com.br"
-                className="hover:text-foreground underline-offset-4 hover:underline"
+                className="[overflow-wrap:anywhere] hover:text-foreground underline-offset-4 hover:underline"
               >
                 contato@psbusiness.com.br
               </a>
