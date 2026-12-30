@@ -71,7 +71,7 @@ export function CookieBanner() {
           </Link>
           .
         </p>
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-3 md:flex-nowrap md:shrink-0">
           <button
             type="button"
             onClick={() => decide("rejected")}

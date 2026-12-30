@@ -7,7 +7,7 @@ export function Management() {
   const { t } = useT();
   return (
     <section className="py-24 sm:py-28 lg:py-40 bg-cream">
-      <div className="max-w-6xl mx-auto px-6 lg:px-12 grid md:grid-cols-12 gap-10 md:gap-16 items-center">
+      <div className="max-w-6xl mx-auto px-6 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-16 items-center">
         <Reveal margin="-80px" className="md:col-span-5">
           <div className="overflow-hidden aspect-[4/5] max-h-[520px] shadow-elegant">
             <img

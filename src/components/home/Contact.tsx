@@ -6,7 +6,8 @@ import { useT } from "@/i18n";
 import { Reveal } from "./Reveal";
 import { SectionTag } from "./SectionTag";
 
-type FieldErrors = Partial<Record<keyof z.infer<typeof contactSchema>, string>>;
+type FieldName = keyof z.infer<typeof contactSchema>;
+type FieldErrors = Partial<Record<FieldName, string>>;
 
 const CONTACT_EMAIL = "contato@psbusiness.com.br";
 
@@ -24,6 +25,7 @@ export function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
+  const goToError = useRef(false);
 
   useEffect(() => {
     for (const [name, value] of Object.entries(draft)) {
@@ -37,8 +39,10 @@ export function Contact() {
   // Safari cancels a smooth scroll when the page changes in the middle of it.
   useEffect(() => {
     const first = Array.from(formRef.current?.elements ?? []).find(
-      (el) => (el as HTMLInputElement).name in errors,
+      (el) => errors[(el as HTMLInputElement).name as FieldName],
     ) as HTMLElement | undefined;
+    if (!goToError.current || !first) return;
+    goToError.current = false;
     first?.focus({ preventScroll: true });
     first?.scrollIntoView({ block: "center" });
   }, [errors]);
@@ -56,6 +60,7 @@ export function Contact() {
         const key = issue.path[0] as keyof FieldErrors;
         if (!next[key]) next[key] = issue.message;
       }
+      goToError.current = true;
       setErrors(next);
       setSubmitting(false);
       return;
@@ -67,8 +72,16 @@ export function Contact() {
     }
     setErrors({});
 
+    // AbortSignal.timeout() does not exist on older iPhones.
+    const abort = new AbortController();
+    const timer = setTimeout(() => abort.abort(), 15_000);
     try {
-      const res = await submitContact({ data: result.data });
+      // The server gives up on Google after 10 s; without a limit here, a stalled connection
+      // would leave the visitor at "sending" forever.
+      const res = await submitContact({ data: result.data, signal: abort.signal });
+      // A page from someone else (hotel Wi-Fi login) arrives as a raw Response, whose `ok` is
+      // also true: only our own answer counts.
+      if (res instanceof Response) throw new Error("unexpected answer");
       if (!res.ok) {
         setSubmitError(t(res.reason === "limited" ? "contact.err.limit" : "contact.err.send"));
         return;
@@ -86,6 +99,7 @@ export function Contact() {
     } catch {
       setSubmitError(t("contact.err.send"));
     } finally {
+      clearTimeout(timer);
       setSubmitting(false);
     }
   };
@@ -119,6 +133,8 @@ export function Contact() {
             onSubmit={onSubmit}
             onChange={(e) => {
               draft = formValues(e.currentTarget);
+              const { name } = e.target as unknown as HTMLInputElement;
+              if (errors[name as FieldName]) setErrors({ ...errors, [name]: undefined });
             }}
             noValidate
             className="space-y-6"
@@ -128,15 +144,32 @@ export function Contact() {
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
-            <div className="grid sm:grid-cols-2 gap-6">
-              <Field label={t("contact.f.name")} id="nome" required error={errors.nome} onDark />
-              <Field label={t("contact.f.company")} id="empresa" error={errors.empresa} onDark />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <Field
+                label={t("contact.f.name")}
+                id="nome"
+                required
+                maxLength={100}
+                autoComplete="name"
+                error={errors.nome}
+                onDark
+              />
+              <Field
+                label={t("contact.f.company")}
+                id="empresa"
+                maxLength={120}
+                autoComplete="organization"
+                error={errors.empresa}
+                onDark
+              />
             </div>
             <Field
               label={t("contact.f.email")}
               id="email"
               type="email"
               required
+              maxLength={255}
+              autoComplete="email"
               error={errors.email}
               onDark
             />
@@ -144,6 +177,7 @@ export function Contact() {
               label={t("contact.f.subject")}
               id="assunto"
               required
+              maxLength={150}
               error={errors.assunto}
               onDark
             />
@@ -233,6 +267,8 @@ function Field({
   id,
   type = "text",
   required,
+  maxLength,
+  autoComplete = "off",
   error,
   onDark,
 }: {
@@ -240,6 +276,9 @@ function Field({
   id: string;
   type?: string;
   required?: boolean;
+  /** Same limit as contactSchema: what fits in the field is accepted. */
+  maxLength: number;
+  autoComplete?: string;
   error?: string;
   onDark?: boolean;
 }) {
@@ -258,8 +297,8 @@ function Field({
         name={id}
         type={type}
         required={required}
-        maxLength={type === "email" ? 255 : 150}
-        autoComplete={type === "email" ? "email" : "off"}
+        maxLength={maxLength}
+        autoComplete={autoComplete}
         aria-invalid={!!error}
         aria-describedby={error ? `${id}-error` : undefined}
         className={`w-full bg-transparent border-b ${onDark ? "border-white/20" : "border-border"} focus:border-gold-soft outline-none py-3 text-base transition-colors duration-300`}
