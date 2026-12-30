@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import axe from "axe-core";
 
 // Nothing here reaches Google: the form and Analytics requests are intercepted.
 let formPosts: number;
@@ -157,4 +158,39 @@ test("after a failed submit the first wrong field is on screen", async ({ page }
       }),
     )
     .toBe(true);
+});
+
+async function accessibilityViolations(page: Page, selector: string) {
+  await page.evaluate(axe.source);
+  return page.evaluate(async (target) => {
+    const result = await (window as unknown as { axe: typeof axe }).axe.run(target, {
+      runOnly: ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"],
+    });
+    return result.violations.map((v) => `${v.id}: ${v.nodes[0].target}`);
+  }, selector);
+}
+
+test("form errors and the open phone menu are readable", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await open(page, "/");
+  await page.getByRole("button", { name: "Recusar", exact: true }).click();
+
+  await page.locator("button[aria-controls=mobile-nav]").click();
+  expect(await accessibilityViolations(page, "#mobile-nav")).toEqual([]);
+  // The page behind must not show through, even where the blur is not drawn.
+  const opacity = await page.locator("#mobile-nav").evaluate((el) => {
+    const context = document.createElement("canvas").getContext("2d")!;
+    context.fillStyle = getComputedStyle(el).backgroundColor;
+    context.fillRect(0, 0, 1, 1);
+    return context.getImageData(0, 0, 1, 1).data[3] / 255;
+  });
+  expect(opacity).toBeGreaterThan(0.9);
+  // One line only: two lines pushed the button against the languages.
+  const button = await page.locator("#mobile-nav a").last().boundingBox();
+  expect(button!.height).toBeLessThan(50);
+
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: /enviar mensagem/i }).click();
+  await expect(page.locator("#nome-error")).toBeVisible();
+  expect(await accessibilityViolations(page, "form")).toEqual([]);
 });

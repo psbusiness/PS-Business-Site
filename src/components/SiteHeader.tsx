@@ -179,7 +179,7 @@ export function SiteHeader() {
       {open && (
         <div
           id="mobile-nav"
-          className="md:hidden glass max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border/40"
+          className="md:hidden bg-background max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border/40"
         >
           <nav className="px-6 py-6 flex flex-col gap-5 text-base" aria-label={t("nav.mobile")}>
             <Link
@@ -203,12 +203,12 @@ export function SiteHeader() {
                 {item.label}
               </a>
             ))}
-            <div className="pt-2 flex items-center justify-between">
+            <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
               <LanguageSwitcher />
               <a
                 href={homeHref("contato")}
                 onClick={(e) => goToSection(e, "contato")}
-                className="inline-flex items-center justify-center gap-2 bg-gold-gradient text-primary-foreground px-5 py-3 text-sm uppercase tracking-[0.2em]"
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap bg-gold-gradient text-primary-foreground px-5 py-3 text-sm uppercase tracking-[0.2em]"
               >
                 {t("nav.cta")} →
               </a>

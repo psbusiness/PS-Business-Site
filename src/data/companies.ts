@@ -68,6 +68,7 @@ export const companies: Company[] = [
       "Educação transformadora que prepara líderes globais por meio de currículo internacional e formação humana integral.",
     descriptionEs:
       "Educación transformadora que prepara líderes globales mediante currículo internacional y formación humana integral.",
+    url: "https://novusmundi.psbusiness.com.br/",
     logo: novusLogo,
     logoBg: "light",
   },
