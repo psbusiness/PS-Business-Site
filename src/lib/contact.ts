@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestIP } from "@tanstack/react-start/server";
 import { z } from "zod";
-import { createRateLimiter } from "@/lib/rate-limit";
+import { createRateLimiter, visitorKey } from "@/lib/rate-limit";
 
 // Zod's faster mode needs eval, which the site's CSP blocks.
 z.config({ jitless: true });
@@ -34,6 +34,25 @@ export type ContactResult =
   | { ok: true }
   | { ok: false; reason: "rejected" | "unreachable" | "limited" };
 
+/**
+ * One line of text that a spreadsheet shows as text: the answers can be opened in
+ * Google Sheets or Excel, where a leading = + - @ would run as a formula.
+ */
+export function plainLine(text: string) {
+  return text
+    .replace(/[\p{Cc}\p{Cf}\s]+/gu, " ")
+    .trim()
+    .replace(/^[=+\-@]/, "'$&");
+}
+
+/**
+ * Whether Google stored the answer. A form that is closed or asks for sign-in redirects
+ * to another page that also answers 200, so the final address counts too.
+ */
+export function wasRecorded({ ok, url }: Pick<Response, "ok" | "url">) {
+  return ok && url.startsWith("https://docs.google.com/") && !url.includes("/closedform");
+}
+
 // 5 messages per visitor address every 10 minutes.
 const allowSubmission = createRateLimiter({ max: 5, windowMs: 10 * 60_000 });
 
@@ -41,17 +60,20 @@ export const submitContact = createServerFn({ method: "POST" })
   .validator((data: unknown) => contactSchema.parse(data))
   .handler(async ({ data }): Promise<ContactResult> => {
     // Honeypot filled in: pretend success, store nothing.
-    if (data.website) return { ok: true };
+    if (data.website) {
+      console.warn("contact: spam discarded");
+      return { ok: true };
+    }
 
     const ip = getRequestIP({ xForwardedFor: true });
-    if (ip && !allowSubmission(ip)) {
+    if (ip && !allowSubmission(visitorKey(ip))) {
       console.warn("contact: submission limit reached");
       return { ok: false, reason: "limited" };
     }
 
     const composedMessage = [
-      `Assunto: ${data.assunto}`,
-      data.empresa ? `Empresa: ${data.empresa}` : null,
+      `Assunto: ${plainLine(data.assunto)}`,
+      data.empresa ? `Empresa: ${plainLine(data.empresa)}` : null,
       "",
       data.msg,
     ]
@@ -59,7 +81,7 @@ export const submitContact = createServerFn({ method: "POST" })
       .join("\n");
 
     const body = new URLSearchParams();
-    body.append(GFORM_ENTRY.nome, data.nome);
+    body.append(GFORM_ENTRY.nome, plainLine(data.nome));
     body.append(GFORM_ENTRY.email, data.email);
     body.append(GFORM_ENTRY.mensagem, composedMessage);
 
@@ -70,9 +92,7 @@ export const submitContact = createServerFn({ method: "POST" })
         body: body.toString(),
         signal: AbortSignal.timeout(10_000),
       });
-      // Google answers 200 when the response is recorded; 4xx when the form
-      // is closed, requires sign-in, or a field id is wrong.
-      if (res.ok) return { ok: true };
+      if (wasRecorded(res)) return { ok: true };
       // Status only: the visitor's data must never reach the logs.
       console.error(`contact: Google Forms answered ${res.status}`);
       return { ok: false, reason: "rejected" };
