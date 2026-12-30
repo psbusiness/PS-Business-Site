@@ -257,3 +257,22 @@ test("tapping outside closes the phone menu; large text does not cut the page", 
   const button = await page.locator("button[aria-controls=mobile-nav]").boundingBox();
   expect(brand!.x + brand!.width).toBeLessThanOrEqual(button!.x);
 });
+
+test("sending before the page is ready never puts personal data in the address", async ({
+  page,
+}) => {
+  await page.route(/\/assets\/.*\.js/, async (route) => {
+    await new Promise((r) => setTimeout(r, 4000));
+    await route.continue().catch(() => {});
+  });
+  await page.goto("/", { waitUntil: "commit" });
+  await fillForm(page);
+  const send = page.locator("form button[type=submit]");
+  await expect(send).toBeDisabled();
+  await page.locator("#assunto").press("Enter");
+  await expect(send).toBeEnabled({ timeout: 15_000 });
+  expect(new URL(page.url()).search).toBe("");
+  // What was typed while the page loaded is still there to be sent.
+  await expect(page.locator("#msg")).toHaveValue("Mensagem de teste automatizado.");
+  await expect(page.locator("form")).toHaveAttribute("method", "post");
+});
